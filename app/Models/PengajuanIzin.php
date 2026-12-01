@@ -9,6 +9,10 @@ class PengajuanIzin extends Model
 {
     use HasFactory;
 
+    protected $table = 'pengajuan_izins';
+    protected $primaryKey = 'id';
+    public $timestamps = true;
+
     protected $fillable = [
         'user_id',
         'judul_kegiatan',
@@ -21,8 +25,16 @@ class PengajuanIzin extends Model
         'catatan_scan',
     ];
 
-    public function user()
+   protected function casts(): array
     {
-        return $this->belongsTo(User::class);
+        return [
+            'tanggal_kegiatan' => 'date',
+            'skor_kelayakan'   => 'integer',
+        ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
 }

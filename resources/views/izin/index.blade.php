@@ -4,7 +4,6 @@
             {{ __('Pengajuan Izin Wawancara & Kegiatan Lapangan (Auto-Scan PDF)') }}
         </h2>
     </x-slot>
-    <br>
 
     <div class="py-8">
         <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
@@ -29,7 +28,7 @@
             {{-- Card Utama Upload Files (Desain Drag & Drop) --}}
             <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                 
-                {{-- Header Card --}}
+                {{-- Header Card (Tanpa Outline Lingkaran) --}}
                 <div class="px-6 py-5 border-b border-gray-200 flex items-center gap-4">
                     <div class="flex items-center justify-center text-gray-700 shrink-0">
                         <svg style="width: 28px; height: 28px;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -50,7 +49,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Judul / Lokasi Kegiatan</label>
-                            <input type="text" name="judul_kegiatan" required placeholder="Contoh: Wawancara UMKM Depok"
+                            <input type="text" name="judul_kegiatan" value="{{ old('judul_kegiatan') }}" required placeholder="Contoh: Wawancara UMKM Depok"
                                 class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-blue-600 focus:outline-none">
                         </div>
 
@@ -58,14 +57,14 @@
                             <label class="block text-sm font-medium text-gray-700 mb-1">Jenis Izin</label>
                             <select name="jenis_izin" required
                                 class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-blue-600 focus:outline-none">
-                                <option value="wawancara">Izin Wawancara</option>
-                                <option value="observasi_lapangan">Kebutuhan / Observasi Lapangan</option>
+                                <option value="wawancara" {{ old('jenis_izin') === 'wawancara' ? 'selected' : '' }}>Izin Wawancara</option>
+                                <option value="observasi_lapangan" {{ old('jenis_izin') === 'observasi_lapangan' ? 'selected' : '' }}>Kebutuhan / Observasi Lapangan</option>
                             </select>
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Pelaksanaan</label>
-                            <input type="date" name="tanggal_kegiatan" required
+                            <input type="date" name="tanggal_kegiatan" value="{{ old('tanggal_kegiatan') }}" required
                                 class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-blue-600 focus:outline-none">
                         </div>
                     </div>
@@ -155,7 +154,7 @@
                             <tr>
                                 <td class="px-4 py-3">
                                     <div class="font-semibold text-gray-900">{{ $item->judul_kegiatan }}</div>
-                                    <div class="text-xs text-gray-500">{{ $item->tanggal_kegiatan }}</div>
+                                    <div class="text-xs text-gray-500">{{ $item->tanggal_kegiatan->format('d M Y') }}</div>
                                 </td>
                                 <td class="px-4 py-3 capitalize">{{ str_replace('_', ' ', $item->jenis_izin) }}</td>
                                 <td class="px-4 py-3 font-bold text-gray-900">{{ $item->skor_kelayakan }}%</td>
@@ -180,8 +179,8 @@
                                 <td class="px-4 py-3 text-gray-700 max-w-xs">{{ $item->catatan_scan }}</td>
                                 <td class="px-4 py-3 whitespace-nowrap">
                                     <div class="flex items-center gap-3">
-                                        {{-- Tombol Lihat PDF --}}
-                                        <a href="{{ asset('storage/' . $item->file_pdf) }}" target="_blank"
+                                        {{-- Rute Unduh / Lihat PDF Privat yang Dijaga Otorisasi --}}
+                                        <a href="{{ route('izin.download', $item->id) }}" target="_blank"
                                             style="color: #2563eb;" class="hover:underline font-medium">
                                             Lihat PDF
                                         </a>
@@ -216,6 +215,11 @@
                         @endforelse
                     </tbody>
                 </table>
+
+                {{-- Navigasi Pagination (Poin 6) --}}
+                <div class="mt-4">
+                    {{ $pengajuans->links() }}
+                </div>
             </div>
 
         </div>

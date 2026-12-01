@@ -15,7 +15,7 @@ class PengajuanIzinController extends Controller
     {
         $pengajuans = PengajuanIzin::where('user_id', Auth::id())
             ->latest()
-            ->get();
+            ->paginate(10);
 
         return view('izin.index', compact('pengajuans'));
     }
@@ -30,24 +30,37 @@ class PengajuanIzinController extends Controller
             'file_pdf'         => 'required|mimes:pdf|max:5120', // Maksimal 5MB
         ]);
 
-        // 1. Simpan file PDF ke storage/app/public/surat_izin
+        // 1. Simpan file PDF ke disk 'local' (privat, tidak dapat diakses langsung lewat URL publik)
         $file = $request->file('file_pdf');
-        $path = $file->store('surat_izin', 'public');
-        $fullPath = storage_path('app/public/' . $path);
+        $path = $file->store('surat_izin', 'local');
+        $fullPath = Storage::disk('local')->path($path);
 
-        // 2. Scan / Ekstrak teks dari PDF menggunakan PdfParser
+        // 2. Scan / Ekstrak teks dari PDF; hapus file & tampilkan pesan aman jika gagal
         try {
             $parser = new Parser();
             $pdf = $parser->parseFile($fullPath);
             $extractedText = $pdf->getText();
-        } catch (\Exception $e) {
-            return back()->withErrors(['file_pdf' => 'File PDF tidak dapat dibaca atau terenkripsi: ' . $e->getMessage()]);
+        } catch (\Throwable $e) {
+            // Hapus file yang sudah terlanjur tersimpan
+            if (Storage::disk('local')->exists($path)) {
+                Storage::disk('local')->delete($path);
+            }
+
+            // Catat detail teknis di log server saja, jangan tampilkan ke pengguna
+                Log::error('Gagal memindai file PDF pengajuan izin', [
+                    'user_id' => Auth::id(),
+                    'error'   => $e->getMessage(),
+                ]);
+
+                return back()
+                ->withInput()
+                ->withErrors(['file_pdf' => 'File PDF tidak dapat diproses. Pastikan file tidak rusak, tidak dikunci kata sandi, dan berformat PDF valid.']);
         }
 
-        // 3. Analisis kelayakan isi dokumen (Rule-Based Scanner)
+       // 3. Analisis kelayakan isi dokumen
         $hasilScan = $this->analisisDokumenPdf($extractedText, $request->jenis_izin);
 
-        // 4. Simpan ke database
+       // 4. Simpan ke database
         PengajuanIzin::create([
             'user_id'              => Auth::id(),
             'judul_kegiatan'       => $request->judul_kegiatan,
@@ -61,6 +74,20 @@ class PengajuanIzinController extends Controller
         ]);
 
         return redirect()->route('izin.index')->with('success', 'Dokumen berhasil diunggah dan dipindai otomatis oleh sistem.');
+    }
+
+    // Poin 3: Rute unduh / pratinjau PDF dari disk local yang dijaga otorisasi
+    public function download(PengajuanIzin $izin)
+    {
+        if ($izin->user_id !== Auth::id()) {
+            abort(403, 'Anda tidak memiliki akses untuk melihat dokumen ini.');
+        }
+
+        if (!$izin->file_pdf || !Storage::disk('local')->exists($izin->file_pdf)) {
+            abort(404, 'File dokumen tidak ditemukan.');
+        }
+
+        return Storage::disk('local')->response($izin->file_pdf);
     }
 
     // Hapus riwayat pengajuan yang ditolak / gagal

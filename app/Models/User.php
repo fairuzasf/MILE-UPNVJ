@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -37,6 +38,7 @@ class User extends Authenticatable
     public function registrations() { return $this->hasMany(Registration::class); }
     public function submissions()   { return $this->hasMany(Submission::class); }
     public function permitLetters() { return $this->hasMany(PermitLetter::class); }
+    public function pengajuanIzins(): HasMany { return $this->hasMany(PengajuanIzin::class, 'user_id', 'id'); }
 
     public function isAdmin(): bool     { return $this->role === 'admin'; }
     public function isDosen(): bool     { return $this->role === 'dosen'; }

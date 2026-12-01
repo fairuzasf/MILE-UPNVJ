@@ -20,6 +20,7 @@ Route::middleware('auth')->group(function () {
     // Rute untuk pengajuan izin
     Route::get('/pengajuan-izin', [PengajuanIzinController::class, 'index'])->name('izin.index');
     Route::post('/pengajuan-izin', [PengajuanIzinController::class, 'store'])->name('izin.store');
+    Route::get('/pengajuan-izin/{izin}/download', [PengajuanIzinController::class, 'download'])->name('izin.download'); //untuk mengunduh file pengajuan izin
     Route::delete('/pengajuan-izin/{izin}', [PengajuanIzinController::class, 'destroy'])->name('izin.destroy'); // untuk menghapus pengajuan izin yang gagal
 });
 
