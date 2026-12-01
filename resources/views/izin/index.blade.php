@@ -31,8 +31,8 @@
                 
                 {{-- Header Card --}}
                 <div class="px-6 py-5 border-b border-gray-200 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <div class="flex items-center justify-center text-gray-700 shrink-0">
+                        <svg style="width: 28px; height: 28px;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V8m0 0l-3 3m3-3l3 3M20 16.58A5 5 0 0018 7h-1.26A8 8 0 104 15.25" />
                         </svg>
                     </div>
