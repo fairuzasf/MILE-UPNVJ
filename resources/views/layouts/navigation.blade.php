@@ -70,6 +70,11 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
+            {{-- TAB PENGAJUAN IZIN RESPONSIVE --}}
+            <x-responsive-nav-link :href="route('izin.index')" :active="request()->routeIs('izin.*')">
+                {{ __('Pengajuan Izin') }}
+            </x-responsive-nav-link>
         </div>
 
         <!-- Responsive Settings Options -->
