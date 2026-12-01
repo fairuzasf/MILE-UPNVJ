@@ -9,7 +9,7 @@ class PengajuanIzin extends Model
 {
     use HasFactory;
 
-    protected $table = 'pengajuan_izins';
+    protected $table = 'permit_letters';
     protected $primaryKey = 'id';
     public $timestamps = true;
 
