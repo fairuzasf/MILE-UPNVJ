@@ -1,4 +1,21 @@
 <x-guest-layout>
+    <div class="text-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">Mile-UPNVJ</h1>
+        <p class="text-sm text-gray-500 mt-1">Pusat kegiatan dan PJBL MKWK UPNVJ</p>
+    </div>
+
+    @if (Route::has('google.redirect'))
+        <a href="{{ route('google.redirect') }}"
+           class="flex items-center justify-center w-full px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-sm text-gray-700 hover:bg-gray-50">
+            Masuk dengan Google UPNVJ
+        </a>
+
+        <div class="flex items-center my-6">
+            <div class="flex-grow border-t border-gray-200"></div>
+            <div class="flex-grow border-t border-gray-200"></div>
+        </div>
+    @endif
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
