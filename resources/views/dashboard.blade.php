@@ -12,7 +12,8 @@
                     {{ __("You're logged in!") }}
                 </div>
             </div>
-
+            <br>
+            
             {{-- Kotak Tambahan Baru untuk Pintasan Pengajuan Izin --}}
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
