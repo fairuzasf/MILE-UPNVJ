@@ -10,16 +10,18 @@
 
             {{-- Notifikasi Sukses / Error --}}
             @if (session('success'))
-                <div class="p-4 rounded-xl border border-green-300 bg-green-50 text-green-800 text-sm font-medium">
+                <div style="background-color: #f0fdf4; border: 1px solid #86efac; color: #166534;"
+                    class="p-4 rounded-xl text-sm font-medium">
                     {{ session('success') }}
                 </div>
             @endif
 
             @if ($errors->any())
-                <div class="p-4 rounded-xl border border-red-300 bg-red-50 text-red-800 text-sm">
+                <div style="background-color: #fef2f2; border: 1px solid #fca5a5; color: #dc2626;"
+                    class="p-4 rounded-xl text-sm font-medium">
                     <ul class="list-disc pl-5 space-y-1">
                         @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
+                            <li style="color: #dc2626;">{{ $error }}</li>
                         @endforeach
                     </ul>
                 </div>
