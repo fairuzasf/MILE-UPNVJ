@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PengajuanIzinController; // Tambahkan ini untuk mengimpor controller PengajuanIzin
+use App\Http\Controllers\DokumenRevisiController; // Impor controller Riwayat Dokumen (Attar)
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -22,6 +23,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/pengajuan-izin', [PengajuanIzinController::class, 'store'])->name('izin.store');
     Route::get('/pengajuan-izin/{izin}/download', [PengajuanIzinController::class, 'download'])->name('izin.download'); //untuk mengunduh file pengajuan izin
     Route::delete('/pengajuan-izin/{izin}', [PengajuanIzinController::class, 'destroy'])->name('izin.destroy'); // untuk menghapus pengajuan izin yang gagal
+
+    // Rute untuk riwayat versi dokumen & arsip PJBL (Fitur 4 - Attar)
+    Route::get('/arsip-dokumen', [DokumenRevisiController::class, 'arsip'])->name('riwayat.arsip');
+    Route::get('/dokumen/{dokumenId}', [DokumenRevisiController::class, 'showDokumen'])->name('dokumen.show');
+    Route::post('/dokumen/{dokumenId}/revisi', [DokumenRevisiController::class, 'store'])->name('riwayat.store');
+    Route::put('/revisi/{id}', [DokumenRevisiController::class, 'update'])->name('riwayat.update');
+    Route::delete('/revisi/{id}', [DokumenRevisiController::class, 'destroy'])->name('riwayat.destroy');
+    Route::get('/revisi/{id}/download', [DokumenRevisiController::class, 'download'])->name('riwayat.download');
 });
 
 require __DIR__.'/auth.php';
