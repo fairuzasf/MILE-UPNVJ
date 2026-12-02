@@ -158,3 +158,62 @@ textarea:focus {
     outline: none !important;
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
 }
+/* Tambahan Styling Fitur 4: Riwayat Dokumen & Arsip PJBL */
+.riwayat-container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background-color: var(--putih-bersih);
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid var(--merah-utama);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--teks-redup);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--teks-gelap);
+    margin-top: 0.25rem;
+}
+
+.riwayat-search-form {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.riwayat-input {
+    flex: 1;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.badge-arsip {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
