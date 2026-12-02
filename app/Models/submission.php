@@ -20,4 +20,5 @@ class Submission extends Model
     public function versions()      { return $this->hasMany(SubmissionVersion::class); }
     public function latestVersion() { return $this->hasOne(SubmissionVersion::class)->latestOfMany('version_number'); }
     public function revisions()     { return $this->hasMany(Revision::class); }
+    public function reportArchive() { return $this->hasOne(ReportArchive::class); }
 }
