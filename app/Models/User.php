@@ -50,6 +50,7 @@ class User extends Authenticatable
     public function supervisedSubmissions() { return $this->hasMany(Submission::class, 'dosen_id'); }
     public function revisions()            { return $this->hasMany(Revision::class); }
     public function uploadedVersions()     { return $this->hasMany(SubmissionVersion::class, 'uploaded_by'); }
+    public function reportArchives()       { return $this->hasMany(ReportArchive::class, 'uploaded_by'); }
 
     public function isAdmin(): bool     { return $this->role === 'admin'; }
     public function isDosen(): bool     { return $this->role === 'dosen'; }
