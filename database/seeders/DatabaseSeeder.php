@@ -35,6 +35,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RegistrationSeeder::class,
             Fitur4Seeder::class,
+            DokumenRevisiSeeder::class,
         ]);
             // anggota lain menambahkan seeder fiturnya sendiri di sini
     }
