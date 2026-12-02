@@ -1,74 +1,71 @@
 <?php
 
-namespace Database\Seeders;
+namespace App\Http\Controllers;
 
-use App\Models\ReportArchive;
 use App\Models\Submission;
 use App\Models\SubmissionVersion;
-use App\Models\User;
-use Illuminate\Database\Seeder;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
-class Fitur4Seeder extends Seeder
+class SubmissionVersionController extends Controller
 {
-    public function run(): void
+    public function show($submissionId)
     {
-        $admin = User::where('role', 'admin')->first();
-        $dosen = User::where('role', 'dosen')->first();
-        $mhs   = User::where('role', 'mahasiswa')->first();
-        if (!$admin || !$dosen || !$mhs) {
-            return;
+        $submission = Submission::with('versions')->findOrFail($submissionId);
+        return view('versions.show', compact('submission'));
+    }
+
+    public function store(Request $request, $submissionId)
+    {
+        $request->validate([
+            'file_dokumen'  => 'required|file|mimes:pdf,doc,docx|max:5120',
+            'revision_note' => 'nullable|string|max:255',
+        ], [
+            'file_dokumen.max'   => 'Ukuran berkas melebihi batas maksimal 5MB.',
+            'file_dokumen.mimes' => 'Format berkas harus PDF, DOC, atau DOCX.',
+        ]);
+
+        $lastVersion = SubmissionVersion::where('submission_id', $submissionId)->max('version_number') ?? 0;
+        $nextVersion = $lastVersion + 1;
+
+        $file = $request->file('file_dokumen');
+        $originalName = $file->getClientOriginalName();
+        $sizeKb = (int) ceil($file->getSize() / 1024);
+        $path = $file->store('dokumen_versi', 'public');
+
+        SubmissionVersion::create([
+            'submission_id'  => $submissionId,
+            'version_number' => $nextVersion,
+            'file_name'      => $originalName,
+            'file_path'      => $path,
+            'file_size_kb'   => $sizeKb,
+            'revision_note'  => $request->revision_note,
+        ]);
+
+        return back()->with('success', "Berhasil mengunggah dokumen Versi {$nextVersion}.");
+    }
+
+    public function download($id)
+    {
+        $version = SubmissionVersion::findOrFail($id);
+
+        if (!Storage::disk('public')->exists($version->file_path)) {
+            return back()->with('error', 'Berkas fisik tidak ditemukan.');
         }
 
-        $samplePath = 'submission_versions/sample-v1.pdf';
-        if (!Storage::disk('local')->exists($samplePath)) {
-            Storage::disk('local')->put($samplePath, "%PDF-1.4\n% Contoh Dokumen PJBL\n");
+        return Storage::disk('public')->download($version->file_path, $version->file_name);
+    }
+
+    public function destroy($id)
+    {
+        $version = SubmissionVersion::findOrFail($id);
+
+        if (Storage::disk('public')->exists($version->file_path)) {
+            Storage::disk('public')->delete($version->file_path);
         }
 
-        $submission = Submission::updateOrCreate(
-            ['user_id' => $mhs->id, 'title' => 'Proposal PJBL Literasi Pancasila'],
-            [
-                'dosen_id'        => $dosen->id,
-                'type'            => 'proposal',
-                'status'          => 'dikirim',
-                'current_version' => 2,
-                'is_archived'     => false,
-            ]
-        );
+        $version->delete();
 
-        foreach ([1, 2] as $v) {
-            SubmissionVersion::updateOrCreate(
-                ['submission_id' => $submission->id, 'version_number' => $v],
-                [
-                    'file_path'     => $samplePath,
-                    'original_name' => "proposal-pancasila-v{$v}.pdf",
-                    'file_size'     => 102400 * $v,
-                    'note'          => $v === 1 ? 'Unggahan awal' : 'Perbaikan daftar pustaka',
-                    'uploaded_by'   => $mhs->id,
-                ]
-            );
-        }
-
-        $archivePath = 'report_archives/contoh-arsip.pdf';
-        if (!Storage::disk('local')->exists($archivePath)) {
-            Storage::disk('local')->put($archivePath, "%PDF-1.4\n% Contoh Arsip Laporan PJBL\n");
-        }
-
-        foreach (range(1, 5) as $i) {
-            ReportArchive::updateOrCreate(
-                ['title' => "Arsip Laporan PJBL MKWK #{$i}"],
-                [
-                    'description'   => 'Contoh laporan akhir kegiatan PJBL mahasiswa UPNVJ.',
-                    'category'      => $i % 2 === 0 ? 'Kewarganegaraan' : 'Pancasila',
-                    'year'          => 2024 + ($i % 3),
-                    'author_name'   => "Kelompok {$i} MKWK",
-                    'file_path'     => $archivePath,
-                    'original_name' => "laporan-pjbl-{$i}.pdf",
-                    'file_size'     => 150000 + ($i * 45000),
-                    'is_published'  => true,
-                    'uploaded_by'   => $admin->id,
-                ]
-            );
-        }
+        return back()->with('success', 'Riwayat versi berhasil dihapus.');
     }
 }
