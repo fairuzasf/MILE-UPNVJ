@@ -36,4 +36,3 @@ Route::middleware('auth')->group(function () {
 require __DIR__.'/auth.php';
 require __DIR__.'/registration.php';
 require __DIR__.'/riwayat_arsip.php';
-require __DIR__.'/riwayat_arsip.php';
