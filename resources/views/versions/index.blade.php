@@ -1,73 +1,54 @@
 <x-app-layout>
-    <link rel="stylesheet" href="{{ asset('css/fitur4.css') }}">
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Riwayat Versi Dokumen PJBL</h2>
+    </x-slot>
 
-    <div class="f4-container">
-        <div class="f4-stat-grid">
-            <div class="f4-stat-box">
-                <div class="f4-stat-label">Total Arsip</div>
-                <div class="f4-stat-value">{{ $statistik['total_arsip'] }}</div>
-            </div>
-            <div class="f4-stat-box">
-                <div class="f4-stat-label">Rata-rata Ukuran</div>
-                <div class="f4-stat-value">{{ $statistik['rata_ukuran'] }} KB</div>
-            </div>
-            <div class="f4-stat-box">
-                <div class="f4-stat-label">Ukuran Terkecil</div>
-                <div class="f4-stat-value">{{ $statistik['ukuran_min'] }} KB</div>
-            </div>
-            <div class="f4-stat-box">
-                <div class="f4-stat-label">Ukuran Terbesar</div>
-                <div class="f4-stat-value">{{ $statistik['ukuran_max'] }} KB</div>
-            </div>
-        </div>
+    <div class="py-8 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+        <form method="GET" action="{{ route('versions.index') }}" class="card-mkwk flex flex-wrap gap-3 items-center">
+            <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul proposal/laporan..."
+                class="flex-1 min-w-[220px] rounded-md border-gray-300 text-sm">
+            <button type="submit" class="btn-merah">Cari</button>
+            @if(request('q'))
+                <a href="{{ route('versions.index') }}" class="btn-putih">Reset</a>
+            @endif
+        </form>
 
-        <div class="f4-card">
-            <h2 class="f4-title">Arsip Laporan PJBL MKWK</h2>
-
-            <form method="GET" action="{{ route('archives.index') }}" class="f4-search-bar">
-                <input type="text" name="cari" value="{{ $keyword ?? '' }}" class="f4-input" placeholder="Cari judul laporan, kategori, atau kelompok...">
-                <button type="submit" class="f4-btn">Cari</button>
-                @if(!empty($keyword))
-                    <a href="{{ route('archives.index') }}" class="f4-btn-outline">Reset</a>
-                @endif
-            </form>
-
-            <table class="f4-table">
+        <div class="card-mkwk overflow-x-auto p-0">
+            <table class="table-mkwk">
                 <thead>
                     <tr>
-                        <th>Judul Laporan</th>
-                        <th>Penulis / Kelompok</th>
-                        <th>Tahun</th>
-                        <th>Ukuran</th>
-                        <th>Diunduh</th>
+                        <th>Judul Dokumen</th>
+                        <th>Jenis</th>
+                        <th>Mahasiswa</th>
+                        <th>Versi Terbaru</th>
+                        <th>Status</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($archives as $item)
+                    @forelse($submissions as $sub)
                         <tr>
-                            <td><strong>{{ $item->title }}</strong></td>
-                            <td>{{ $item->author_name }}</td>
-                            <td>{{ $item->year }}</td>
-                            <td>{{ round($item->file_size / 1024, 1) }} KB</td>
-                            <td>{{ $item->download_count }}x</td>
+                            <td class="font-semibold">{{ $sub->title }}</td>
+                            <td><span class="badge-kegiatan">{{ $sub->type }}</span></td>
+                            <td>{{ $sub->user->name ?? '-' }}</td>
                             <td>
-                                <a href="{{ route('archives.download', $item->id) }}" class="f4-btn-outline">Unduh PDF</a>
+                                <span class="badge-pjbl">v{{ $sub->current_version }}</span>
+                                <span class="text-xs text-gray-500">({{ $sub->versions_count }} total)</span>
+                            </td>
+                            <td>{{ ucfirst($sub->status) }}</td>
+                            <td>
+                                <a href="{{ route('versions.show', $sub) }}" class="btn-putih">Lihat Versi</a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="f4-empty">Data arsip tidak ditemukan.</td>
+                            <td colspan="6" class="text-center text-gray-500 py-6">Belum ada dokumen pengajuan.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
-
-            <div class="f4-pagination">
-                {{ $archives->withQueryString()->links() }}
-            </div>
         </div>
-    </div>
 
-    <script src="{{ asset('js/fitur4.js') }}"></script>
+        <div>{{ $submissions->links() }}</div>
+    </div>
 </x-app-layout>

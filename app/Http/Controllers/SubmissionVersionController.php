@@ -4,106 +4,127 @@ namespace App\Http\Controllers;
 
 use App\Models\Submission;
 use App\Models\SubmissionVersion;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SubmissionVersionController extends Controller
 {
-    private function authorizeAccess(Submission $submission): void
+    /**
+     * Tampilkan daftar dokumen pengajuan beserta versi terbarunya.
+     */
+    public function index(Request $request): View
     {
-        $user = Auth::user();
-        $isStaff = in_array($user->role, ['admin', 'dosen'], true);
-        $isOwner = $submission->user_id === $user->id || $submission->dosen_id === $user->id;
+        $user = $request->user();
 
-        if (!$isStaff && !$isOwner) {
-            abort(403, 'Anda tidak memiliki hak akses untuk dokumen ini.');
-        }
-    }
+        $query = Submission::with(['user', 'dosen', 'latestVersion'])
+            ->withCount('versions')
+            ->latest('updated_at');
 
-    public function index()
-    {
-        $user = Auth::user();
-        $query = Submission::with(['user', 'latestVersion']);
-
-        if (!in_array($user->role, ['admin', 'dosen'], true)) {
+        if ($user->isMahasiswa()) {
             $query->where('user_id', $user->id);
+        } elseif ($user->isDosen()) {
+            $query->where('dosen_id', $user->id);
         }
 
-        $submissions = $query->orderBy('updated_at', 'desc')->paginate(10);
+        if ($search = $request->string('q')->trim()->value()) {
+            $query->where('title', 'like', "%{$search}%");
+        }
+
+        $submissions = $query->paginate(10)->withQueryString();
 
         return view('versions.index', compact('submissions'));
     }
 
-    public function show($submissionId)
+    /**
+     * Tampilkan seluruh riwayat versi dari satu dokumen pengajuan.
+     */
+    public function show(Request $request, Submission $submission): View
     {
-        $submission = Submission::with(['versions.uploader', 'user'])->findOrFail($submissionId);
-        $this->authorizeAccess($submission);
+        $this->authorizeAccess($request->user(), $submission);
 
-        return view('versions.show', compact('submission'));
+        $submission->load(['user', 'dosen', 'deadline']);
+        $versions = $submission->versions()
+            ->with('uploader')
+            ->orderByDesc('version_number')
+            ->paginate(10);
+
+        return view('versions.show', compact('submission', 'versions'));
     }
 
-    public function store(Request $request, $submissionId)
+    /**
+     * Simpan versi dokumen baru dan perbarui nomor versi aktif pada submission.
+     */
+    public function store(Request $request, Submission $submission): RedirectResponse
     {
-        $submission = Submission::findOrFail($submissionId);
-        $this->authorizeAccess($submission);
+        $user = $request->user();
+        if (!$user->isAdmin() && $submission->user_id !== $user->id) {
+            abort(403, 'Hanya mahasiswa pemilik dokumen atau admin yang dapat mengunggah versi baru.');
+        }
 
-        $request->validate([
-            'document' => 'required|file|mimes:pdf,doc,docx|max:5120',
-            'note'     => 'nullable|string|max:255',
+        $validated = $request->validate([
+            'document' => ['required', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png', 'max:5120'],
+            'note'     => ['nullable', 'string', 'max:255'],
         ], [
-            'document.max'   => 'Ukuran berkas melebihi batas maksimal 5MB.',
-            'document.mimes' => 'Format berkas harus PDF, DOC, atau DOCX.',
+            'document.required' => 'Berkas dokumen wajib dipilih.',
+            'document.mimes'    => 'Format berkas harus PDF, DOC, DOCX, JPG, atau PNG.',
+            'document.max'      => 'Ukuran berkas maksimal 5 MB.',
         ]);
-
-        $lastVersion = SubmissionVersion::where('submission_id', $submissionId)->max('version_number') ?? 0;
-        $nextVersion = $lastVersion + 1;
 
         $file = $request->file('document');
-        $originalName = $file->getClientOriginalName();
-        $sizeBytes = $file->getSize();
-        $path = $file->store('dokumen_versi', 'local');
+        $path = $file->store("submission_versions/{$submission->id}", 'local');
 
-        SubmissionVersion::create([
-            'submission_id'  => $submissionId,
-            'version_number' => $nextVersion,
-            'file_path'      => $path,
-            'original_name'  => $originalName,
-            'file_size'      => $sizeBytes,
-            'uploaded_by'    => Auth::id(),
-            'note'           => $request->note,
-        ]);
+        DB::transaction(function () use ($submission, $user, $file, $path, $validated) {
+            $nextVersion = ((int) $submission->versions()->max('version_number')) + 1;
 
-        $submission->update([
-            'current_version' => $nextVersion,
-        ]);
+            SubmissionVersion::create([
+                'submission_id'  => $submission->id,
+                'version_number' => $nextVersion,
+                'file_path'      => $path,
+                'original_name'  => $file->getClientOriginalName(),
+                'file_size'      => $file->getSize(),
+                'note'           => $validated['note'] ?? null,
+                'uploaded_by'    => $user->id,
+            ]);
 
-        return back()->with('success', "Berhasil mengunggah dokumen Versi {$nextVersion}.");
+            $submission->update([
+                'current_version' => $nextVersion,
+                'status'          => 'dikirim',
+            ]);
+        });
+
+        return redirect()
+            ->route('versions.show', $submission)
+            ->with('status', 'Versi dokumen baru berhasil diunggah.');
     }
 
-    public function download($id)
+    /**
+     * Unduh berkas untuk versi tertentu.
+     */
+    public function download(Request $request, SubmissionVersion $version): StreamedResponse
     {
-        $version = SubmissionVersion::with('submission')->findOrFail($id);
-        $this->authorizeAccess($version->submission);
+        $version->load('submission');
+        $this->authorizeAccess($request->user(), $version->submission);
 
         if (!Storage::disk('local')->exists($version->file_path)) {
-            return back()->with('error', 'Berkas fisik tidak ditemukan di penyimpanan.');
+            abort(404, 'Berkas versi tidak ditemukan di server.');
         }
 
         return Storage::disk('local')->download($version->file_path, $version->original_name);
     }
 
-    public function destroy($id)
+    private function authorizeAccess(User $user, Submission $submission): void
     {
-        $version = SubmissionVersion::with('submission')->findOrFail($id);
-        $this->authorizeAccess($version->submission);
+        $allowed = $user->isAdmin()
+            || $submission->user_id === $user->id
+            || $submission->dosen_id === $user->id;
 
-        if (Storage::disk('local')->exists($version->file_path)) {
-            Storage::disk('local')->delete($version->file_path);
+        if (!$allowed) {
+            abort(403, 'Anda tidak memiliki akses ke dokumen ini.');
         }
-
-        $version->delete();
-
-        return back()->with('success', 'Riwayat versi berhasil dihapus.');
     }
 }
