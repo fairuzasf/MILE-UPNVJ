@@ -53,7 +53,7 @@
                     @forelse($submission->versions as $v)
                         <tr>
                             <td><span class="f4-badge">v{{ $v->version_number }}</span></td>
-                            <td>{{ $v->file_name }}</td>
+                            <td>{{ basename($v->file_path) }}</td>
                             <td>{{ $v->revision_note ?? '-' }}</td>
                             <td>{{ $v->file_size_kb }} KB</td>
                             <td>{{ $v->created_at->format('d M Y, H:i') }}</td>
