@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Submission;
 use App\Models\SubmissionVersion;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class SubmissionVersionController extends Controller
@@ -18,8 +19,8 @@ class SubmissionVersionController extends Controller
     public function store(Request $request, $submissionId)
     {
         $request->validate([
-            'file_dokumen'  => 'required|file|mimes:pdf,doc,docx|max:5120',
-            'revision_note' => 'nullable|string|max:255',
+            'file_dokumen' => 'required|file|mimes:pdf,doc,docx|max:5120',
+            'note'         => 'nullable|string|max:255',
         ], [
             'file_dokumen.max'   => 'Ukuran berkas melebihi batas maksimal 5MB.',
             'file_dokumen.mimes' => 'Format berkas harus PDF, DOC, atau DOCX.',
@@ -29,15 +30,18 @@ class SubmissionVersionController extends Controller
         $nextVersion = $lastVersion + 1;
 
         $file = $request->file('file_dokumen');
-        $sizeKb = (int) ceil($file->getSize() / 1024);
+        $originalName = $file->getClientOriginalName();
+        $sizeBytes = $file->getSize();
         $path = $file->store('dokumen_versi', 'public');
 
         SubmissionVersion::create([
             'submission_id'  => $submissionId,
             'version_number' => $nextVersion,
             'file_path'      => $path,
-            'file_size_kb'   => $sizeKb,
-            'revision_note'  => $request->revision_note,
+            'original_name'  => $originalName,
+            'file_size'      => $sizeBytes,
+            'uploaded_by'    => Auth::id(),
+            'note'           => $request->note,
         ]);
 
         Submission::where('id', $submissionId)->update([
@@ -55,7 +59,7 @@ class SubmissionVersionController extends Controller
             return back()->with('error', 'Berkas fisik tidak ditemukan di penyimpanan.');
         }
 
-        return Storage::disk('public')->download($version->file_path, basename($version->file_path));
+        return Storage::disk('public')->download($version->file_path, $version->original_name);
     }
 
     public function destroy($id)

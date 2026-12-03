@@ -11,25 +11,38 @@ class ReportArchive extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'submission_id',
         'title',
-        'author_name',
+        'description',
+        'category',
         'year',
+        'author_name',
         'file_path',
-        'file_size_kb',
+        'original_name',
+        'file_size',
+        'is_published',
+        'download_count',
+        'submission_id',
+        'uploaded_by',
     ];
 
     protected function casts(): array
     {
         return [
-            'year'         => 'integer',
-            'file_size_kb' => 'integer',
-            'created_at'   => 'datetime',
+            'year'           => 'integer',
+            'file_size'      => 'integer',
+            'is_published'   => 'boolean',
+            'download_count' => 'integer',
+            'created_at'     => 'datetime',
         ];
     }
 
     public function submission()
     {
         return $this->belongsTo(Submission::class, 'submission_id', 'id');
+    }
+
+    public function uploader()
+    {
+        return $this->belongsTo(User::class, 'uploaded_by', 'id');
     }
 }

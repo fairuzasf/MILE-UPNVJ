@@ -45,14 +45,18 @@ class Fitur4Seeder extends Seeder
             [
                 'version_number' => 1,
                 'file_path'      => $file1,
-                'file_size_kb'   => 320,
-                'revision_note'  => 'Draf awal Bab 1 sampai Bab 3',
+                'original_name'  => 'Laporan_PJBL_Kelompok6_v1.pdf',
+                'file_size'      => 327680, // dalam bytes (320 KB)
+                'uploaded_by'    => $mahasiswa->id,
+                'note'           => 'Draf awal Bab 1 sampai Bab 3',
             ],
             [
                 'version_number' => 2,
                 'file_path'      => $file2,
-                'file_size_kb'   => 640,
-                'revision_note'  => 'Perbaikan metodologi dan daftar pustaka sesuai masukan dosen',
+                'original_name'  => 'Laporan_PJBL_Kelompok6_v2_Final.pdf',
+                'file_size'      => 655360, // dalam bytes (640 KB)
+                'uploaded_by'    => $mahasiswa->id,
+                'note'           => 'Perbaikan metodologi dan daftar pustaka sesuai masukan dosen',
             ],
         ];
 
@@ -66,11 +70,17 @@ class Fitur4Seeder extends Seeder
         ReportArchive::updateOrCreate(
             ['submission_id' => $submission->id],
             [
-                'title'        => 'Sistem Informasi Pusat Kegiatan MKWK UPNVJ',
-                'author_name'  => 'Kelompok 6 - Kelas A Sains Data',
-                'year'         => 2026,
-                'file_path'    => $file2,
-                'file_size_kb' => 640,
+                'title'          => 'Sistem Informasi Pusat Kegiatan MKWK UPNVJ',
+                'description'    => 'Laporan akhir proyek PJBL pengembangan portal MKWK terpadu.',
+                'category'       => 'Laporan Akhir PJBL',
+                'year'           => 2026,
+                'author_name'    => 'Kelompok 6 - Kelas A Sains Data',
+                'file_path'      => $file2,
+                'original_name'  => 'Laporan_PJBL_Kelompok6_v2_Final.pdf',
+                'file_size'      => 655360,
+                'is_published'   => true,
+                'download_count' => 1,
+                'uploaded_by'    => $mahasiswa->id,
             ]
         );
     }

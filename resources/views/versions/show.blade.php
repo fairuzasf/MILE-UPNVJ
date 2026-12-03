@@ -30,7 +30,7 @@
                 </div>
                 <div style="margin-bottom: 12px;">
                     <label><strong>Catatan Revisi:</strong></label><br>
-                    <input type="text" name="revision_note" placeholder="Contoh: Perbaikan Bab 2 dan daftar pustaka" style="width:100%; padding:8px; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
+                    <input type="text" name="note" placeholder="Contoh: Perbaikan Bab 2 dan daftar pustaka" style="width:100%; padding:8px; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
                 </div>
                 <button type="submit" class="f4-btn">Unggah Versi Baru</button>
             </form>
@@ -53,9 +53,9 @@
                     @forelse($submission->versions as $v)
                         <tr>
                             <td><span class="f4-badge">v{{ $v->version_number }}</span></td>
-                            <td>{{ basename($v->file_path) }}</td>
-                            <td>{{ $v->revision_note ?? '-' }}</td>
-                            <td>{{ $v->file_size_kb }} KB</td>
+                            <td>{{ $v->original_name }}</td>
+                            <td>{{ $v->note ?? '-' }}</td>
+                            <td>{{ round($v->file_size / 1024, 1) }} KB</td>
                             <td>{{ $v->created_at->format('d M Y, H:i') }}</td>
                             <td>
                                 <a href="{{ route('versions.download', $v->id) }}" class="f4-btn-outline">Unduh</a>

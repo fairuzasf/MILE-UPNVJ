@@ -13,18 +13,20 @@ class ReportArchiveController extends Controller
         $keyword = $request->input('cari');
 
         $archives = ReportArchive::with('submission')
+            ->where('is_published', true)
             ->when($keyword, function ($query, $keyword) {
                 $query->where('title', 'like', "%{$keyword}%")
-                      ->orWhere('author_name', 'like', "%{$keyword}%");
+                      ->orWhere('author_name', 'like', "%{$keyword}%")
+                      ->orWhere('category', 'like', "%{$keyword}%");
             })
             ->orderBy('year', 'desc')
             ->paginate(10);
 
         $statistik = [
             'total_arsip' => ReportArchive::count(),
-            'rata_ukuran' => round(ReportArchive::avg('file_size_kb') ?? 0, 1),
-            'ukuran_min'  => ReportArchive::min('file_size_kb') ?? 0,
-            'ukuran_max'  => ReportArchive::max('file_size_kb') ?? 0,
+            'rata_ukuran' => round((ReportArchive::avg('file_size') ?? 0) / 1024, 1),
+            'ukuran_min'  => round((ReportArchive::min('file_size') ?? 0) / 1024, 1),
+            'ukuran_max'  => round((ReportArchive::max('file_size') ?? 0) / 1024, 1),
         ];
 
         return view('archives.index', compact('archives', 'statistik', 'keyword'));
@@ -38,6 +40,8 @@ class ReportArchiveController extends Controller
             return back()->with('error', 'Berkas arsip tidak ditemukan di penyimpanan.');
         }
 
-        return Storage::disk('public')->download($archive->file_path);
+        $archive->increment('download_count');
+
+        return Storage::disk('public')->download($archive->file_path, $archive->original_name);
     }
 }
