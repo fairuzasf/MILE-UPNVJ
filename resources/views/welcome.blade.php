@@ -30,6 +30,12 @@
                         >
                             Dashboard
                         </a>
+
+                        {{-- TOMBOL TAB MENU PENGAJUAN IZIN --}}
+                        <a href="{{ route('izin.index') }}"
+                            class="inline-block px-5 py-1.5 bg-blue-600 text-white hover:bg-blue-700 rounded-sm text-sm font-medium leading-normal">
+                            Pengajuan Izin
+                        </a>
                     @else
                         <a
                             href="{{ route('login') }}"
