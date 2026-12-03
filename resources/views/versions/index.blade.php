@@ -4,28 +4,28 @@
     <div class="f4-container">
         <div class="f4-stat-grid">
             <div class="f4-stat-box">
-                <small style="color:#6b7280; font-weight:600;">TOTAL ARSIP</small>
-                <div style="font-size:1.5rem; font-weight:700; color:#1f2937;">{{ $statistik['total_arsip'] }}</div>
+                <div class="f4-stat-label">Total Arsip</div>
+                <div class="f4-stat-value">{{ $statistik['total_arsip'] }}</div>
             </div>
             <div class="f4-stat-box">
-                <small style="color:#6b7280; font-weight:600;">RATA-RATA UKURAN</small>
-                <div style="font-size:1.5rem; font-weight:700; color:#1f2937;">{{ $statistik['rata_ukuran'] }} KB</div>
+                <div class="f4-stat-label">Rata-rata Ukuran</div>
+                <div class="f4-stat-value">{{ $statistik['rata_ukuran'] }} KB</div>
             </div>
             <div class="f4-stat-box">
-                <small style="color:#6b7280; font-weight:600;">UKURAN TERKECIL</small>
-                <div style="font-size:1.5rem; font-weight:700; color:#1f2937;">{{ $statistik['ukuran_min'] }} KB</div>
+                <div class="f4-stat-label">Ukuran Terkecil</div>
+                <div class="f4-stat-value">{{ $statistik['ukuran_min'] }} KB</div>
             </div>
             <div class="f4-stat-box">
-                <small style="color:#6b7280; font-weight:600;">UKURAN TERBESAR</small>
-                <div style="font-size:1.5rem; font-weight:700; color:#1f2937;">{{ $statistik['ukuran_max'] }} KB</div>
+                <div class="f4-stat-label">Ukuran Terbesar</div>
+                <div class="f4-stat-value">{{ $statistik['ukuran_max'] }} KB</div>
             </div>
         </div>
 
         <div class="f4-card">
-            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 12px;">Arsip Laporan PJBL MKWK</h2>
+            <h2 class="f4-title">Arsip Laporan PJBL MKWK</h2>
 
-            <form method="GET" action="{{ route('archives.index') }}" style="display:flex; gap:8px; margin-bottom:16px;">
-                <input type="text" name="cari" value="{{ $keyword ?? '' }}" placeholder="Cari judul laporan, kategori, atau kelompok..." style="flex:1; padding:8px 12px; border:1px solid #d1d5db; border-radius:6px;">
+            <form method="GET" action="{{ route('archives.index') }}" class="f4-search-bar">
+                <input type="text" name="cari" value="{{ $keyword ?? '' }}" class="f4-input" placeholder="Cari judul laporan, kategori, atau kelompok...">
                 <button type="submit" class="f4-btn">Cari</button>
                 @if(!empty($keyword))
                     <a href="{{ route('archives.index') }}" class="f4-btn-outline">Reset</a>
@@ -57,15 +57,17 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" style="text-align:center; padding:16px; color:#6b7280;">Data arsip tidak ditemukan.</td>
+                            <td colspan="6" class="f4-empty">Data arsip tidak ditemukan.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
 
-            <div style="margin-top: 16px;">
+            <div class="f4-pagination">
                 {{ $archives->withQueryString()->links() }}
             </div>
         </div>
     </div>
+
+    <script src="{{ asset('js/fitur4.js') }}"></script>
 </x-app-layout>
