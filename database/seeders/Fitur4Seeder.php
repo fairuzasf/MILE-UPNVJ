@@ -44,14 +44,12 @@ class Fitur4Seeder extends Seeder
         $versions = [
             [
                 'version_number' => 1,
-                'file_name'      => 'Laporan_PJBL_Kelompok6_v1.pdf',
                 'file_path'      => $file1,
                 'file_size_kb'   => 320,
                 'revision_note'  => 'Draf awal Bab 1 sampai Bab 3',
             ],
             [
                 'version_number' => 2,
-                'file_name'      => 'Laporan_PJBL_Kelompok6_v2_Final.pdf',
                 'file_path'      => $file2,
                 'file_size_kb'   => 640,
                 'revision_note'  => 'Perbaikan metodologi dan daftar pustaka sesuai masukan dosen',
