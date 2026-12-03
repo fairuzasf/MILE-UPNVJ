@@ -15,13 +15,15 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                   <x-nav-link :href="route('versions.show', 1)" :active="request()->routeIs('versions.*')">
-    {{ __('Riwayat Dokumen') }}
-</x-nav-link>
+                    <x-nav-link :href="route('versions.index')" :active="request()->routeIs('versions.*')">
+                        {{ __('Riwayat Dokumen') }}
+                    </x-nav-link>
                     <x-nav-link :href="route('archives.index')" :active="request()->routeIs('archives.*')">
                         {{ __('Arsip PJBL') }}
                     </x-nav-link>
-                    
+                    <x-nav-link :href="route('izin.index')" :active="request()->routeIs('izin.*')">
+                        {{ __('Pengajuan Izin') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -82,7 +84,7 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('archives.index')" :active="request()->routeIs('archives.*')">
                 {{ __('Arsip PJBL') }}
-            </x-responsive-nav-link>    
+            </x-responsive-nav-link>
 
             {{-- TAB PENGAJUAN IZIN RESPONSIVE --}}
             <x-responsive-nav-link :href="route('izin.index')" :active="request()->routeIs('izin.*')">
