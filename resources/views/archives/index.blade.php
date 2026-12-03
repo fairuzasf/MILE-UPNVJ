@@ -1,88 +1,69 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Arsip Laporan PJBL</h2>
-            <div class="flex gap-2">
-                <a href="{{ route('archives.summary') }}" class="btn-putih">Ringkasan Statistik</a>
-                @if(auth()->user()->isAdmin() || auth()->user()->isDosen())
-                    <a href="{{ route('archives.create') }}" class="btn-merah">+ Tambah Arsip</a>
-                @endif
+    <link rel="stylesheet" href="{{ asset('css/fitur4.css') }}">
+
+    <div class="f4-container">
+        <div class="f4-stat-grid">
+            <div class="f4-stat-box">
+                <small style="color:#6b7280; font-weight:600;">TOTAL ARSIP</small>
+                <div style="font-size:1.5rem; font-weight:700; color:#1f2937;">{{ $statistik['total_arsip'] }}</div>
+            </div>
+            <div class="f4-stat-box">
+                <small style="color:#6b7280; font-weight:600;">RATA-RATA UKURAN</small>
+                <div style="font-size:1.5rem; font-weight:700; color:#1f2937;">{{ $statistik['rata_ukuran'] }} KB</div>
+            </div>
+            <div class="f4-stat-box">
+                <small style="color:#6b7280; font-weight:600;">UKURAN TERKECIL</small>
+                <div style="font-size:1.5rem; font-weight:700; color:#1f2937;">{{ $statistik['ukuran_min'] }} KB</div>
+            </div>
+            <div class="f4-stat-box">
+                <small style="color:#6b7280; font-weight:600;">UKURAN TERBESAR</small>
+                <div style="font-size:1.5rem; font-weight:700; color:#1f2937;">{{ $statistik['ukuran_max'] }} KB</div>
             </div>
         </div>
-    </x-slot>
 
-    <div class="py-8 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-        @if(session('status'))
-            <div class="p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm">{{ session('status') }}</div>
-        @endif
+        <div class="f4-card">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 12px;">Arsip Laporan PJBL MKWK</h2>
 
-        <form method="GET" action="{{ route('archives.index') }}" class="card-mkwk flex flex-wrap gap-3 items-center">
-            <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul, penulis, deskripsi..."
-                class="flex-1 min-w-[200px] rounded-md border-gray-300 text-sm">
-            <select name="category" class="rounded-md border-gray-300 text-sm">
-                <option value="">Semua Kategori</option>
-                @foreach($categories as $cat)
-                    <option value="{{ $cat }}" @selected(request('category') === $cat)>{{ $cat }}</option>
-                @endforeach
-            </select>
-            <select name="year" class="rounded-md border-gray-300 text-sm">
-                <option value="">Semua Tahun</option>
-                @foreach($years as $yr)
-                    <option value="{{ $yr }}" @selected((string) request('year') === (string) $yr)>{{ $yr }}</option>
-                @endforeach
-            </select>
-            <button type="submit" class="btn-merah">Filter</button>
-            <a href="{{ route('archives.index') }}" class="btn-putih">Reset</a>
-        </form>
+            <form method="GET" action="{{ route('archives.index') }}" style="display:flex; gap:8px; margin-bottom:16px;">
+                <input type="text" name="cari" value="{{ $keyword ?? '' }}" placeholder="Cari judul laporan atau nama kelompok..." style="flex:1; padding:8px 12px; border:1px solid #d1d5db; border-radius:6px;">
+                <button type="submit" class="f4-btn">Cari</button>
+                @if(!empty($keyword))
+                    <a href="{{ route('archives.index') }}" class="f4-btn-outline">Reset</a>
+                @endif
+            </form>
 
-        <div class="card-mkwk overflow-x-auto p-0">
-            <table class="table-mkwk">
+            <table class="f4-table">
                 <thead>
                     <tr>
-                        <th>Judul</th>
-                        <th>Kategori</th>
-                        <th>Tahun</th>
+                        <th>Judul Laporan</th>
                         <th>Penulis / Kelompok</th>
-                        <th>Unduhan</th>
+                        <th>Tahun</th>
+                        <th>Ukuran</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($archives as $arc)
+                    @forelse($archives as $item)
                         <tr>
-                            <td class="font-semibold">
-                                {{ $arc->title }}
-                                @unless($arc->is_published)
-                                    <span class="badge-urgent ml-1">Draft</span>
-                                @endunless
-                            </td>
-                            <td><span class="badge-kegiatan">{{ $arc->category ?? 'Umum' }}</span></td>
-                            <td>{{ $arc->year }}</td>
-                            <td>{{ $arc->author_name ?? ($arc->uploader->name ?? '-') }}</td>
-                            <td>{{ $arc->download_count }}x</td>
+                            <td><strong>{{ $item->title }}</strong></td>
+                            <td>{{ $item->author_name }}</td>
+                            <td>{{ $item->year }}</td>
+                            <td>{{ $item->file_size_kb }} KB</td>
                             <td>
-                                <div class="flex flex-wrap gap-2">
-                                    <a href="{{ route('archives.show', $arc) }}" class="btn-putih">Detail</a>
-                                    <a href="{{ route('archives.download', $arc) }}" class="btn-merah">Unduh</a>
-                                    @if(auth()->user()->isAdmin() || auth()->user()->isDosen())
-                                        <a href="{{ route('archives.edit', $arc) }}" class="btn-putih">Ubah</a>
-                                        <form method="POST" action="{{ route('archives.destroy', $arc) }}" data-confirm="Hapus arsip ini?">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="btn-putih">Hapus</button>
-                                        </form>
-                                    @endif
-                                </div>
+                                <a href="{{ route('archives.download', $item->id) }}" class="f4-btn-outline">Unduh PDF</a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center text-gray-500 py-6">Tidak ada arsip laporan ditemukan.</td>
+                            <td colspan="5" style="text-align:center; padding:16px; color:#6b7280;">Data arsip tidak ditemukan.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
-        </div>
 
-        <div>{{ $archives->links() }}</div>
+            <div style="margin-top: 16px;">
+                {{ $archives->withQueryString()->links() }}
+            </div>
+        </div>
     </div>
 </x-app-layout>
