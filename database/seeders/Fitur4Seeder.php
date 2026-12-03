@@ -34,11 +34,11 @@ class Fitur4Seeder extends Seeder
         $file1 = 'dokumen_versi/laporan_kelompok6_v1.pdf';
         $file2 = 'dokumen_versi/laporan_kelompok6_v2.pdf';
 
-        if (!Storage::disk('public')->exists($file1)) {
-            Storage::disk('public')->put($file1, "%PDF-1.4\n% Contoh File Revisi v1\n");
+        if (!Storage::disk('local')->exists($file1)) {
+            Storage::disk('local')->put($file1, "%PDF-1.4\n% Contoh File Revisi v1\n");
         }
-        if (!Storage::disk('public')->exists($file2)) {
-            Storage::disk('public')->put($file2, "%PDF-1.4\n% Contoh File Revisi v2\n");
+        if (!Storage::disk('local')->exists($file2)) {
+            Storage::disk('local')->put($file2, "%PDF-1.4\n% Contoh File Revisi v2\n");
         }
 
         $versions = [
@@ -46,7 +46,7 @@ class Fitur4Seeder extends Seeder
                 'version_number' => 1,
                 'file_path'      => $file1,
                 'original_name'  => 'Laporan_PJBL_Kelompok6_v1.pdf',
-                'file_size'      => 327680, // dalam bytes (320 KB)
+                'file_size'      => 327680,
                 'uploaded_by'    => $mahasiswa->id,
                 'note'           => 'Draf awal Bab 1 sampai Bab 3',
             ],
@@ -54,7 +54,7 @@ class Fitur4Seeder extends Seeder
                 'version_number' => 2,
                 'file_path'      => $file2,
                 'original_name'  => 'Laporan_PJBL_Kelompok6_v2_Final.pdf',
-                'file_size'      => 655360, // dalam bytes (640 KB)
+                'file_size'      => 655360,
                 'uploaded_by'    => $mahasiswa->id,
                 'note'           => 'Perbaikan metodologi dan daftar pustaka sesuai masukan dosen',
             ],
