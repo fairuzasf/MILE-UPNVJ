@@ -12,24 +12,24 @@ class SubmissionVersionController extends Controller
 {
     public function show($submissionId)
     {
-        $submission = Submission::with('versions')->findOrFail($submissionId);
+        $submission = Submission::with(['versions.uploader'])->findOrFail($submissionId);
         return view('versions.show', compact('submission'));
     }
 
     public function store(Request $request, $submissionId)
     {
         $request->validate([
-            'file_dokumen' => 'required|file|mimes:pdf,doc,docx|max:5120',
-            'note'         => 'nullable|string|max:255',
+            'document' => 'required|file|mimes:pdf,doc,docx|max:5120',
+            'note'     => 'nullable|string|max:255',
         ], [
-            'file_dokumen.max'   => 'Ukuran berkas melebihi batas maksimal 5MB.',
-            'file_dokumen.mimes' => 'Format berkas harus PDF, DOC, atau DOCX.',
+            'document.max'   => 'Ukuran berkas melebihi batas maksimal 5MB.',
+            'document.mimes' => 'Format berkas harus PDF, DOC, atau DOCX.',
         ]);
 
         $lastVersion = SubmissionVersion::where('submission_id', $submissionId)->max('version_number') ?? 0;
         $nextVersion = $lastVersion + 1;
 
-        $file = $request->file('file_dokumen');
+        $file = $request->file('document');
         $originalName = $file->getClientOriginalName();
         $sizeBytes = $file->getSize();
         $path = $file->store('dokumen_versi', 'public');

@@ -12,7 +12,7 @@ class ReportArchiveController extends Controller
     {
         $keyword = $request->input('cari');
 
-        $archives = ReportArchive::with('submission')
+        $archives = ReportArchive::with(['submission', 'uploader'])
             ->where('is_published', true)
             ->when($keyword, function ($query, $keyword) {
                 $query->where('title', 'like', "%{$keyword}%")
