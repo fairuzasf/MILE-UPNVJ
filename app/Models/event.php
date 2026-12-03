@@ -26,4 +26,11 @@ class Event extends Model
                     ->withPivot('status', 'reject_reason', 'attended')
                     ->withTimestamps();
     }
+    public function isOpen(): bool
+    {
+    $taken = $this->registrations_count ?? $this->registrations()->count();
+    return $this->is_open
+        && now()->lte($this->registration_deadline)
+        && $taken < $this->quota;
+    }
 }
