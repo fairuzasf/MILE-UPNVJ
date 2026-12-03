@@ -1,78 +1,80 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Riwayat Versi: {{ $submission->title }}
-            </h2>
-            <a href="{{ route('versions.index') }}" class="btn-putih">Kembali</a>
+    <link rel="stylesheet" href="{{ asset('css/fitur4.css') }}">
+
+    <div class="f4-container">
+        @if(session('success'))
+            <div style="background:#dcfce7; color:#166534; padding:12px; border-radius:8px; margin-bottom:16px;">
+                {{ session('success') }}
+            </div>
+        @endif
+        @if(session('error'))
+            <div style="background:#fee2e2; color:#991b1b; padding:12px; border-radius:8px; margin-bottom:16px;">
+                {{ session('error') }}
+            </div>
+        @endif
+        @if($errors->any())
+            <div style="background:#fee2e2; color:#991b1b; padding:12px; border-radius:8px; margin-bottom:16px;">
+                {{ $errors->first() }}
+            </div>
+        @endif
+
+        <div class="f4-card">
+            <h2 style="font-size: 1.25rem; font-weight: 700;">Riwayat Versi: {{ $submission->title }}</h2>
+            <p style="color:#6b7280; margin-bottom:16px;">Unggah revisi baru di bawah ini. Seluruh versi sebelumnya tetap tersimpan.</p>
+
+            <form action="{{ route('versions.store', $submission->id) }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div style="margin-bottom: 12px;">
+                    <label><strong>Pilih Berkas (PDF/DOC/DOCX, Maks 5MB):</strong></label><br>
+                    <input type="file" id="file_dokumen" name="file_dokumen" required style="margin-top:4px;">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label><strong>Catatan Revisi:</strong></label><br>
+                    <input type="text" name="revision_note" placeholder="Contoh: Perbaikan Bab 2 dan daftar pustaka" style="width:100%; padding:8px; border:1px solid #d1d5db; border-radius:6px; margin-top:4px;">
+                </div>
+                <button type="submit" class="f4-btn">Unggah Versi Baru</button>
+            </form>
         </div>
-    </x-slot>
 
-    <div class="py-8 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-        @if(session('status'))
-            <div class="p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm">
-                {{ session('status') }}
-            </div>
-        @endif
-
-        @if(auth()->user()->isAdmin() || $submission->user_id === auth()->id())
-            <div class="card-mkwk">
-                <h3 class="font-semibold text-lg mb-3">Unggah Versi Baru (v{{ $submission->current_version + 1 }})</h3>
-                <form method="POST" action="{{ route('versions.store', $submission) }}" enctype="multipart/form-data" class="space-y-4">
-                    @csrf
-                    <div>
-                        <label class="block text-sm font-medium mb-1">Berkas Dokumen (PDF/DOC/DOCX/JPG/PNG, maks 5 MB)</label>
-                        <input type="file" name="document" data-file-preview="version-file-info"
-                            class="block w-full text-sm border border-gray-300 rounded-md p-2">
-                        <p id="version-file-info"></p>
-                        @error('document') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium mb-1">Catatan Perubahan (opsional)</label>
-                        <input type="text" name="note" value="{{ old('note') }}" placeholder="Contoh: Perbaikan BAB 2 sesuai revisi dosen"
-                            class="w-full rounded-md border-gray-300 text-sm">
-                        @error('note') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
-                    </div>
-                    <button type="submit" class="btn-merah">Simpan Versi Baru</button>
-                </form>
-            </div>
-        @endif
-
-        <div class="card-mkwk overflow-x-auto p-0">
-            <table class="table-mkwk">
+        <div class="f4-card">
+            <h3 style="font-weight: 700;">Daftar Versi Tersimpan</h3>
+            <table class="f4-table">
                 <thead>
                     <tr>
                         <th>Versi</th>
                         <th>Nama Berkas</th>
-                        <th>Ukuran</th>
                         <th>Catatan</th>
-                        <th>Diunggah Oleh</th>
-                        <th>Waktu</th>
-                        <th>Unduh</th>
+                        <th>Ukuran</th>
+                        <th>Waktu Unggah</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($versions as $ver)
+                    @forelse($submission->versions as $v)
                         <tr>
-                            <td><span class="badge-pjbl">v{{ $ver->version_number }}</span></td>
-                            <td>{{ $ver->original_name }}</td>
-                            <td>{{ $ver->file_size ? number_format($ver->file_size / 1024, 1) . ' KB' : '-' }}</td>
-                            <td>{{ $ver->note ?? '-' }}</td>
-                            <td>{{ $ver->uploader->name ?? '-' }}</td>
-                            <td>{{ $ver->created_at->format('d M Y H:i') }}</td>
+                            <td><span class="f4-badge">v{{ $v->version_number }}</span></td>
+                            <td>{{ $v->file_name }}</td>
+                            <td>{{ $v->revision_note ?? '-' }}</td>
+                            <td>{{ $v->file_size_kb }} KB</td>
+                            <td>{{ $v->created_at->format('d M Y, H:i') }}</td>
                             <td>
-                                <a href="{{ route('versions.download', $ver) }}" class="btn-putih">Unduh</a>
+                                <a href="{{ route('versions.download', $v->id) }}" class="f4-btn-outline">Unduh</a>
+                                <form action="{{ route('versions.destroy', $v->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin hapus versi ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" style="color:#dc2626; background:none; border:none; cursor:pointer; margin-left:8px; font-weight:600;">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center text-gray-500 py-6">Belum ada riwayat versi tersimpan.</td>
+                            <td colspan="6" style="text-align:center; padding:16px; color:#6b7280;">Belum ada riwayat versi dokumen.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-
-        <div>{{ $versions->links() }}</div>
     </div>
+
+    <script src="{{ asset('js/fitur4.js') }}"></script>
 </x-app-layout>
