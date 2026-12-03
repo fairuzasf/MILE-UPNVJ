@@ -13,6 +13,7 @@ class Submission extends Model
     protected $fillable = [
         'user_id',
         'dosen_id',
+        'deadline_id',
         'title',
         'type',
         'status',
@@ -29,7 +30,7 @@ class Submission extends Model
         ];
     }
 
-    public function mahasiswa()
+    public function user()
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
@@ -37,6 +38,16 @@ class Submission extends Model
     public function dosen()
     {
         return $this->belongsTo(User::class, 'dosen_id', 'id');
+    }
+
+    public function deadline()
+    {
+        return $this->belongsTo(Deadline::class, 'deadline_id', 'id');
+    }
+
+    public function revisions()
+    {
+        return $this->hasMany(Revision::class, 'submission_id', 'id');
     }
 
     public function versions()
