@@ -13,7 +13,6 @@ class SubmissionVersion extends Model
     protected $fillable = [
         'submission_id',
         'version_number',
-        'file_name',
         'file_path',
         'file_size_kb',
         'revision_note',
