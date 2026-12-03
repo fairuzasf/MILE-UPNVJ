@@ -81,6 +81,7 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('archives.index')" :active="request()->routeIs('archives.*')">
                 {{ __('Arsip PJBL') }}
+            </x-responsive-nav-link>    
 
             {{-- TAB PENGAJUAN IZIN RESPONSIVE --}}
             <x-responsive-nav-link :href="route('izin.index')" :active="request()->routeIs('izin.*')">
