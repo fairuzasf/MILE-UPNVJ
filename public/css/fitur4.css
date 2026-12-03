@@ -1,0 +1,75 @@
+.f4-container {
+    max-width: 1050px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+.f4-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #dc2626;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.f4-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.f4-stat-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+}
+.f4-badge {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.f4-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+.f4-table th {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 0.85rem;
+}
+.f4-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f3f4f6;
+}
+.f4-table tbody tr:hover {
+    background-color: #fef2f2;
+}
+.f4-btn {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
+.f4-btn-outline {
+    background: #ffffff;
+    color: #dc2626;
+    border: 1.5px solid #dc2626;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
