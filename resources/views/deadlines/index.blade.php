@@ -1,17 +1,34 @@
 <x-app-layout>
+    <link rel="stylesheet" href="{{ asset('css/fitur4.css') }}">
+
     <div class="navbar-merah-putih py-4 px-6 mb-6 shadow">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <div>
                 <h1 class="text-xl font-bold">Jadwal & Deadline Kegiatan / PJBL</h1>
                 <p class="text-xs text-red-100">Monitoring tenggat waktu luaran dan pengingat email otomatis</p>
             </div>
+            <div>
+                <a href="{{ route('announcements.index') }}" class="btn-putih !py-1.5 !px-3 !text-xs">
+                    &larr; Lihat Pengumuman
+                </a>
+            </div>
         </div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pb-12">
         @if (session('success'))
-            <div class="bg-green-50 border border-green-300 text-green-800 px-4 py-3 rounded-lg text-sm">
+           <div class="alert-auto-hide bg-green-50 border border-green-300 text-green-800 px-4 py-3 rounded-lg text-sm">
                 {{ session('success') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="bg-red-50 border border-red-300 text-red-800 px-4 py-3 rounded-lg text-sm">
+                <ul class="list-disc pl-5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
         @endif
 
@@ -23,20 +40,20 @@
                 @csrf
                 <div class="md:col-span-2">
                     <label class="block text-sm font-medium mb-1">Nama Kegiatan / Tahapan PJBL</label>
-                    <input type="text" name="title" required class="w-full rounded-lg border-gray-300 text-sm" placeholder="Contoh: Pengumpulan Proposal PJBL">
+                    <input type="text" name="title" value="{{ old('title') }}" required class="w-full rounded-lg border-gray-300 text-sm" placeholder="Contoh: Pengumpulan Proposal PJBL">
+                </div>
                 </div>
                 <div>
                     <label class="block text-sm font-medium mb-1">Jenis Luaran</label>
                     <select name="type" class="w-full rounded-lg border-gray-300 text-sm">
-                        <option value="proposal">Proposal PJBL</option>
-                        <option value="laporan_akhir">Laporan Akhir PJBL</option>
-                        <option value="kegiatan">Kegiatan MKWK</option>
+                        <option value="proposal" {{ old('type') === 'proposal' ? 'selected' : '' }}>Proposal PJBL</option>
+                        <option value="laporan_akhir" {{ old('type') === 'laporan_akhir' ? 'selected' : '' }}>Laporan Akhir PJBL</option>
+                        <option value="kegiatan" {{ old('type') === 'kegiatan' ? 'selected' : '' }}>Kegiatan MKWK</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-sm font-medium mb-1">Batas Waktu</label>
-                    <input type="datetime-local" name="due_at" required class="w-full rounded-lg border-gray-300 text-sm">
-                </div>
+                    <input type="datetime-local" name="due_at" value="{{ old('due_at') }}" required class="w-full rounded-lg border-gray-300 text-sm">                </div>
                 <div class="md:col-span-4 flex justify-end">
                     <button type="submit" class="btn-merah">+ Simpan Deadline</button>
                 </div>
@@ -65,6 +82,7 @@
                             <th>Jenis</th>
                             <th>Batas Waktu</th>
                             <th>Status</th>
+                            <th>Pengingat Email</th>
                             @if(auth()->user()->role !== 'mahasiswa')
                                 <th class="text-right">Aksi</th>
                             @endif
@@ -100,18 +118,34 @@
                                     @endif
                                 </td>
                                 @if(auth()->user()->role !== 'mahasiswa')
-                                <td class="text-right">
-                                    <form action="{{ route('deadlines.destroy', $deadline) }}" method="POST" onsubmit="return confirm('Hapus deadline ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn-putih !py-1 !px-2.5 !text-xs">Hapus</button>
-                                    </form>
+                                <td class="text-xs">
+                                    @if($deadline->reminder_sent_at)
+                                        <span class="text-green-700 font-semibold">Terkirim ({{ $deadline->reminder_sent_at->format('d/m H:i') }})</span>
+                                    @else
+                                        <span class="text-amber-600 font-medium">Terjadwal H-1 Otomatis</span>
+                                    @endif
+                                </td>
+                                @if(auth()->user()->role !== 'mahasiswa')
+                            <td class="text-right">
+                                    <div class="inline-flex items-center justify-end gap-2">
+                                        @if(Route::has('deadlines.remind'))
+                                            <form action="{{ route('deadlines.remind', $deadline) }}" method="POST" onsubmit="return confirm('Kirim email pengingat sekarang ke mahasiswa yang belum mengumpulkan?')">
+                                                @csrf
+                                                <button type="submit" class="btn-merah !py-1 !px-2.5 !text-xs">Kirim Email</button>
+                                            </form>
+                                        @endif
+                                        <form action="{{ route('deadlines.destroy', $deadline) }}" method="POST" onsubmit="return confirm('Hapus deadline ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn-putih !py-1 !px-2.5 !text-xs">Hapus</button>
+                                        </form>
+                                    </div>
                                 </td>
                                 @endif
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center py-6 text-gray-500">Belum ada jadwal deadline terdaftar.</td>
+                                <td colspan="6" class="text-center py-6 text-gray-500">Belum ada jadwal deadline terdaftar.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -119,4 +153,6 @@
             </div>
         </div>
     </div>
+
+    <script src="{{ asset('js/fitur4.js') }}"></script>
 </x-app-layout>
