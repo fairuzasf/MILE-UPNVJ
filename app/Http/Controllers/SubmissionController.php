@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\AktivitasDokumenMail;
 use App\Models\Deadline;
 use App\Models\Submission;
 use App\Models\SubmissionVersion;
@@ -9,7 +10,8 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class SubmissionController extends Controller
@@ -40,30 +42,25 @@ class SubmissionController extends Controller
             $query->where('title', 'like', "%{$search}%");
         }
 
-        $submissions = $query->paginate(10)->withQueryString();
-
-        return view('submissions.index', compact('submissions'));
+        return view('submissions.index', [
+            'submissions' => $query->paginate(10)->withQueryString(),
+        ]);
     }
 
     public function create(Request $request): View
     {
-        if (! $request->user()->isMahasiswa() && ! $request->user()->isAdmin()) {
-            abort(403, 'Hanya mahasiswa yang dapat mengunggah proposal atau laporan akhir.');
-        }
+        abort_unless($request->user()->isMahasiswa() || $request->user()->isAdmin(), 403, 'Hanya mahasiswa yang dapat mengunggah dokumen.');
 
-        $dosens = User::where('role', 'dosen')->orderBy('name')->get();
-        $deadlines = Deadline::orderBy('id')->get();
-
-        return view('submissions.create', compact('dosens', 'deadlines'));
+        return view('submissions.create', [
+            'dosens'    => User::where('role', 'dosen')->orderBy('name')->get(),
+            'deadlines' => Deadline::orderBy('id')->get(),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
         $user = $request->user();
-
-        if (! $user->isMahasiswa() && ! $user->isAdmin()) {
-            abort(403, 'Hanya mahasiswa yang dapat mengunggah proposal atau laporan akhir.');
-        }
+        abort_unless($user->isMahasiswa() || $user->isAdmin(), 403, 'Hanya mahasiswa yang dapat mengunggah dokumen.');
 
         $validated = $request->validate([
             'title'       => ['required', 'string', 'max:255'],
@@ -84,8 +81,8 @@ class SubmissionController extends Controller
 
         $file = $request->file('document');
 
-        DB::transaction(function () use ($user, $validated, $file) {
-            $submission = Submission::create([
+        $submission = DB::transaction(function () use ($user, $validated, $file) {
+            $item = Submission::create([
                 'user_id'         => $user->id,
                 'dosen_id'        => $validated['dosen_id'],
                 'deadline_id'     => $validated['deadline_id'] ?? null,
@@ -96,17 +93,34 @@ class SubmissionController extends Controller
                 'is_archived'     => false,
             ]);
 
-            $path = $file->store("submission_versions/{$submission->id}", 'local');
-
             SubmissionVersion::create([
-                'submission_id'  => $submission->id,
+                'submission_id'  => $item->id,
                 'version_number' => 1,
                 'file_name'      => $file->getClientOriginalName(),
-                'file_path'      => $path,
+                'file_path'      => $file->store("submission_versions/{$item->id}", 'local'),
                 'file_size_kb'   => max(1, (int) ceil($file->getSize() / 1024)),
                 'revision_note'  => $validated['note'] ?? null,
             ]);
+
+            return $item;
         });
+
+        if (! empty($user->email)) {
+            try {
+                $jenisLabel = $validated['type'] === 'proposal' ? 'Proposal' : 'Laporan Akhir';
+
+                Mail::to($user->email)->send(new AktivitasDokumenMail(
+                    judulEmail: "Bukti Unggah {$jenisLabel}",
+                    namaPenerima: $user->name,
+                    deskripsi: "Dokumen {$jenisLabel} \"{$submission->title}\" telah berhasil diunggah.",
+                    statusDokumen: $submission->status,
+                    catatan: $validated['note'] ?? "Berkas: {$file->getClientOriginalName()}",
+                    urlTujuan: route('submissions.show', $submission),
+                ));
+            } catch (\Throwable $e) {
+                Log::warning('Gagal mengirim email bukti unggah: ' . $e->getMessage());
+            }
+        }
 
         return redirect()
             ->route('submissions.index')
@@ -121,9 +135,7 @@ class SubmissionController extends Controller
             || $submission->user_id === $user->id
             || $submission->dosen_id === $user->id;
 
-        if (! $allowed) {
-            abort(403, 'Anda tidak memiliki akses ke dokumen ini.');
-        }
+        abort_unless($allowed, 403, 'Anda tidak memiliki akses ke dokumen ini.');
 
         $submission->load([
             'user',

@@ -1,0 +1,28 @@
+/* Styling fitur dokumen dan revisi MILE-UPNVJ */
+/* Menandai catatan revisi paling baru agar lebih mudah dikenali */
+.revisi-item-terbaru {
+    background-color: 4px solid #eef2ff; /* Warna latar belakang yang berbeda */
+    border-left: 4px solid #4f46e5; /* Garis tepi kiri untuk menandai */
+}
+/* Indikator batas karakter saat mendekati maksimal 1000 karakter */
+.revisi-counter-warn {
+    color: #b45309; /* Warna teks peringatan */
+    font-weight: 600; /* Menebalkan teks */
+}
+.revisi-counter-over {
+    color: #dc2626; 
+    font-weight: 600;
+}
+/* Merapikan tampilan saat halaman detail dokumen dicetak */
+@media print {
+    header, 
+    form[action*="revisions"],
+    button,
+    a[href*="submissions"] {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff !important;
+    }
+}
