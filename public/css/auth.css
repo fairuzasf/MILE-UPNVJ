@@ -1,0 +1,38 @@
+.auth-bg {
+    background: linear-gradient(135deg, var(--merah-muda) 0%, var(--putih-bersih) 60%);
+}
+
+.auth-brand {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--merah-utama);
+    letter-spacing: 0.02em;
+}
+
+.auth-card {
+    background-color: var(--putih-bersih);
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid var(--merah-utama);
+    border-radius: 0.75rem;
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.08);
+}
+
+.auth-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.55rem 1rem;
+    background-color: var(--putih-bersih);
+    border: 1.5px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--teks-gelap);
+    transition: all 0.2s ease-in-out;
+}
+
+.auth-google:hover {
+    background-color: var(--merah-muda);
+    border-color: var(--merah-utama);
+}

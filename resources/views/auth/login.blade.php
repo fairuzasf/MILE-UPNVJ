@@ -1,14 +1,11 @@
 <x-guest-layout>
     <div class="text-center mb-6">
         <h1 class="text-2xl font-bold text-gray-800">Mile-UPNVJ</h1>
-        <p class="text-sm text-gray-500 mt-1">Pusat kegiatan dan PJBL MKWK UPNVJ</p>
+        <p class="text-sm text-gray-500 mt-1">MKWK Integrated Learning Environment UPNVJ</p>
     </div>
 
     @if (Route::has('google.redirect'))
-        <a href="{{ route('google.redirect') }}"
-           class="flex items-center justify-center w-full px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-sm text-gray-700 hover:bg-gray-50">
-            Masuk dengan Google UPNVJ
-        </a>
+        <a href="{{ route('google.redirect') }}" class="auth-google">Masuk dengan Google akun UPNVJ</a>
 
         <div class="flex items-center my-6">
             <div class="flex-grow border-t border-gray-200"></div>
@@ -44,7 +41,7 @@
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
+                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-red-600 shadow-sm focus:ring-red-500" name="remember">
                 <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
             </label>
         </div>
@@ -56,9 +53,7 @@
                 </a>
             @endif
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
+           <button type="submit" class="btn-merah ms-3">{{ __('Log in') }}</button>
         </div>
     </form>
 </x-guest-layout>
