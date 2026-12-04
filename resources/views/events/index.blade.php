@@ -1,49 +1,49 @@
 <x-app-layout>
+    <link rel="stylesheet" href="{{ asset('css/fitur1.css') }}">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800">Kegiatan MKWK</h2>
     </x-slot>
 
     <div class="py-6 max-w-5xl mx-auto px-4">
         @if (session('success'))
-            <div class="mb-4 p-3 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
+        <div class="f1-alert f1-alert-success">{{ session('success') }}</div>
         @endif
+        
         @if (session('error'))
-            <div class="mb-4 p-3 bg-red-100 text-red-800 rounded">{{ session('error') }}</div>
+        <div class="f1-alert f1-alert-error">{{ session('error') }}</div>
         @endif
 
-        <div class="grid gap-4">
+        <div class="f1-event-grid">
             @forelse ($events as $event)
-                <div class="bg-white shadow rounded p-4">
-                    <h3 class="font-semibold">{{ $event->title }}</h3>
-
-                    @if ($event->poster_path)
-                        <img src="{{ asset('storage/'.$event->poster_path) }}" alt="Poster {{ $event->title }}" class="mt-2 h-40 rounded">
-                        <a href="{{ asset('storage/'.$event->poster_path) }}" download class="text-sm text-indigo-600 underline">Unduh poster</a>
+            @php $percent = $event->quota > 0 ? min(100, round($event->registrations_count / $event->quota * 100)) : 0; @endphp
+            
+            <div class="f1-event-card">
+                @if ($event->poster_path)
+                <img class="f1-event-poster" src="{{ asset('storage/'.$event->poster_path) }}" alt="Poster {{ $event->title }}">
+                @endif
+                
+                <div class="f1-event-body">
+                    <h3 class="f1-event-title">{{ $event->title }}</h3>
+                    <p class="f1-event-meta">Tutup: {{ $event->registration_deadline->translatedFormat('d F Y H:i') }}</p>
+                    
+                    <div class="f1-quota"><div class="f1-quota-bar {{ $percent >= 100 ? 'is-full' : '' }}" style="width: {{ $percent }}%"></div></div>
+                    <p class="f1-event-meta">Kuota {{ $event->registrations_count }}/{{ $event->quota }}</p>
+                    
+                    @if ($myEventIds->contains($event->id))
+                    <span class="f1-status f1-status-diterima">Sudah terdaftar</span>
+                    @elseif ($event->isOpen())
+                    <form method="POST" action="{{ route('registrations.store', $event) }}">
+                        @csrf
+                        <button class="btn-merah">Daftar</button>
+                    </form>
+                    @else
+                    <span class="f1-status f1-status-terdaftar">Pendaftaran ditutup</span>
                     @endif
-
-                    <p class="mt-2 text-sm text-gray-600">
-                        Kuota: {{ $event->registrations_count }}/{{ $event->quota }} ·
-                        Tutup: {{ $event->registration_deadline->translatedFormat('d F Y H:i') }}
-                    </p>
-
-                    <div class="mt-3">
-                        @if ($myEventIds->contains($event->id))
-                            <span class="text-green-700">Sudah terdaftar</span>
-                        @elseif ($event->isOpen())
-                            <form method="POST" action="{{ route('registrations.store', $event) }}">
-                                @csrf
-                                <x-primary-button>Daftar</x-primary-button>
-                            </form>
-                        @else
-                            <span class="text-gray-500">Pendaftaran ditutup</span>
-                        @endif
-                    </div>
-                </div>
-            @empty
-                <p class="text-gray-500">Belum ada kegiatan.</p>
-            @endforelse
+            </div>
         </div>
-
-        <div class="mt-4">{{ $events->links() }}</div>
+    @empty
+        <p class="f1-event-meta">Belum ada kegiatan.</p>
+    @endforelse
+</div>
     </div>
 </x-app-layout>
