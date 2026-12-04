@@ -13,62 +13,75 @@ class Fitur4Seeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::where('role', 'admin')->first();
+        $mahasiswa = User::where('role', 'mahasiswa')->first();
         $dosen = User::where('role', 'dosen')->first();
-        $mhs   = User::where('role', 'mahasiswa')->first();
-        if (!$admin || !$dosen || !$mhs) {
+
+        if (!$mahasiswa || !$dosen) {
             return;
         }
 
-        $samplePath = 'submission_versions/sample-v1.pdf';
-        if (!Storage::disk('local')->exists($samplePath)) {
-            Storage::disk('local')->put($samplePath, "%PDF-1.4\n% Contoh Dokumen PJBL\n");
-        }
-
         $submission = Submission::updateOrCreate(
-            ['user_id' => $mhs->id, 'title' => 'Proposal PJBL Literasi Pancasila'],
+            ['user_id' => $mahasiswa->id, 'title' => 'Laporan Akhir PJBL Kelompok 6'],
             [
                 'dosen_id'        => $dosen->id,
-                'type'            => 'proposal',
-                'status'          => 'dikirim',
+                'type'            => 'laporan_akhir',
+                'status'          => 'direvisi',
                 'current_version' => 2,
-                'is_archived'     => false,
+                'is_archived'     => true,
             ]
         );
 
-        foreach ([1, 2] as $v) {
+        $file1 = 'dokumen_versi/laporan_kelompok6_v1.pdf';
+        $file2 = 'dokumen_versi/laporan_kelompok6_v2.pdf';
+
+        if (!Storage::disk('local')->exists($file1)) {
+            Storage::disk('local')->put($file1, "%PDF-1.4\n% Contoh File Revisi v1\n");
+        }
+        if (!Storage::disk('local')->exists($file2)) {
+            Storage::disk('local')->put($file2, "%PDF-1.4\n% Contoh File Revisi v2\n");
+        }
+
+        $versions = [
+            [
+                'version_number' => 1,
+                'file_path'      => $file1,
+                'original_name'  => 'Laporan_PJBL_Kelompok6_v1.pdf',
+                'file_size'      => 327680,
+                'uploaded_by'    => $mahasiswa->id,
+                'note'           => 'Draf awal Bab 1 sampai Bab 3',
+            ],
+            [
+                'version_number' => 2,
+                'file_path'      => $file2,
+                'original_name'  => 'Laporan_PJBL_Kelompok6_v2_Final.pdf',
+                'file_size'      => 655360,
+                'uploaded_by'    => $mahasiswa->id,
+                'note'           => 'Perbaikan metodologi dan daftar pustaka sesuai masukan dosen',
+            ],
+        ];
+
+        foreach ($versions as $v) {
             SubmissionVersion::updateOrCreate(
-                ['submission_id' => $submission->id, 'version_number' => $v],
-                [
-                    'file_path'     => $samplePath,
-                    'original_name' => "proposal-pancasila-v{$v}.pdf",
-                    'file_size'     => 102400 * $v,
-                    'note'          => $v === 1 ? 'Unggahan awal' : 'Perbaikan daftar pustaka',
-                    'uploaded_by'   => $mhs->id,
-                ]
+                ['submission_id' => $submission->id, 'version_number' => $v['version_number']],
+                $v
             );
         }
 
-        $archivePath = 'report_archives/contoh-arsip.pdf';
-        if (!Storage::disk('local')->exists($archivePath)) {
-            Storage::disk('local')->put($archivePath, "%PDF-1.4\n% Contoh Arsip Laporan PJBL\n");
-        }
-
-        foreach (range(1, 5) as $i) {
-            ReportArchive::updateOrCreate(
-                ['title' => "Arsip Laporan PJBL MKWK #{$i}"],
-                [
-                    'description'   => 'Contoh laporan akhir kegiatan PJBL mahasiswa UPNVJ.',
-                    'category'      => $i % 2 === 0 ? 'Kewarganegaraan' : 'Pancasila',
-                    'year'          => 2024 + ($i % 3),
-                    'author_name'   => "Kelompok {$i} MKWK",
-                    'file_path'     => $archivePath,
-                    'original_name' => "laporan-pjbl-{$i}.pdf",
-                    'file_size'     => 150000 + ($i * 45000),
-                    'is_published'  => true,
-                    'uploaded_by'   => $admin->id,
-                ]
-            );
-        }
+        ReportArchive::updateOrCreate(
+            ['submission_id' => $submission->id],
+            [
+                'title'          => 'Sistem Informasi Pusat Kegiatan MKWK UPNVJ',
+                'description'    => 'Laporan akhir proyek PJBL pengembangan portal MKWK terpadu.',
+                'category'       => 'Laporan Akhir PJBL',
+                'year'           => 2026,
+                'author_name'    => 'Kelompok 6 - Kelas A Sains Data',
+                'file_path'      => $file2,
+                'original_name'  => 'Laporan_PJBL_Kelompok6_v2_Final.pdf',
+                'file_size'      => 655360,
+                'is_published'   => true,
+                'download_count' => 1,
+                'uploaded_by'    => $mahasiswa->id,
+            ]
+        );
     }
 }

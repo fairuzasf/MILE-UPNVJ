@@ -3,13 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ReportArchive extends Model
 {
     protected $table = 'report_archives';
     protected $primaryKey = 'id';
     public $timestamps = true;
+
     protected $fillable = [
         'title',
         'description',
@@ -20,6 +20,7 @@ class ReportArchive extends Model
         'original_name',
         'file_size',
         'is_published',
+        'download_count',
         'submission_id',
         'uploaded_by',
     ];
@@ -27,24 +28,21 @@ class ReportArchive extends Model
     protected function casts(): array
     {
         return [
-            'year'         => 'integer',
-            'is_published' => 'boolean',
+            'year'           => 'integer',
+            'file_size'      => 'integer',
+            'is_published'   => 'boolean',
+            'download_count' => 'integer',
+            'created_at'     => 'datetime',
         ];
     }
 
-    public function uploader(): BelongsTo
+    public function submission()
     {
-        return $this->belongsTo(User::class, 'uploaded_by');
+        return $this->belongsTo(Submission::class, 'submission_id', 'id');
     }
 
-    public function submission(): BelongsTo
+    public function uploader()
     {
-        return $this->belongsTo(Submission::class);
-    }
-
-    // Untuk halaman arsip mahasiswa: hanya yang dipublikasikan
-    public function scopePublished($query)
-    {
-        return $query->where('is_published', true);
+        return $this->belongsTo(User::class, 'uploaded_by', 'id');
     }
 }
