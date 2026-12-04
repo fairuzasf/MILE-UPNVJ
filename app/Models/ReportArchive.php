@@ -45,4 +45,9 @@ class ReportArchive extends Model
     {
         return $this->belongsTo(User::class, 'uploaded_by', 'id');
     }
+
+    public function scopePublished($query)
+    {
+        return $query->where('is_published', true);
+    }
 }

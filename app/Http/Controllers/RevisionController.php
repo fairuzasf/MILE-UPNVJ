@@ -15,8 +15,8 @@ class RevisionController extends Controller
         $user = $request->user();
 
         $allowed = $user->isAdmin()
-            || $submission->user_id === $user->id
-            || $submission->dosen_id === $user->id;
+            || (int) $submission->user_id === (int) $user->id
+            || (int) $submission->dosen_id === (int) $user->id;
 
         if (! $allowed) {
             abort(403, 'Anda tidak berhak menambahkan catatan revisi pada dokumen ini.');
@@ -24,7 +24,7 @@ class RevisionController extends Controller
 
         $validated = $request->validate([
             'body'   => ['required', 'string', 'max:2000'],
-            'status' => ['nullable', 'in:dikirim,menunggu_revisi,perlu_revisi,direvisi,disetujui,ditolak'],
+            'status' => ['nullable', 'in:dikirim,direvisi,disetujui'],
         ], [
             'body.required' => 'Catatan revisi wajib diisi.',
             'body.max'      => 'Catatan revisi maksimal 2000 karakter.',
@@ -39,7 +39,10 @@ class RevisionController extends Controller
                 'body'           => $validated['body'],
             ]);
 
-            if (! empty($validated['status']) && ($user->isDosen() || $user->isAdmin())) {
+            $canUpdateStatus = $user->isAdmin()
+                || ($user->isDosen() && (int) $submission->dosen_id === (int) $user->id);
+
+            if (! empty($validated['status']) && $canUpdateStatus) {
                 $submission->update([
                     'status' => $validated['status'],
                 ]);
