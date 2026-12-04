@@ -15,6 +15,23 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    <!--Pendaftaran-->
+                    @if (auth()->user()->role === 'mahasiswa')
+                        <x-nav-link :href="route('events.index')" :active="request()->routeIs('events.*')">
+                            {{ __('Kegiatan') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('registrations.mine')" :active="request()->routeIs('registrations.*')">
+                            {{ __('Kegiatan Saya') }}
+                        </x-nav-link>
+                    @endif
+
+                    @if (auth()->user()->role === 'admin')
+                        <x-nav-link :href="route('admin.events.index')" :active="request()->routeIs('admin.*')">
+                            {{ __('Kelola Kegiatan') }}
+                        </x-nav-link>
+                    @endif
+
                     <x-nav-link :href="route('versions.index')" :active="request()->routeIs('versions.*')">
                         {{ __('Riwayat Dokumen') }}
                     </x-nav-link>
@@ -79,6 +96,22 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            <!--Pendaftaran-->
+            @if (auth()->user()->role === 'mahasiswa')
+                <x-responsive-nav-link :href="route('events.index')" :active="request()->routeIs('events.*')">
+                    {{ __('Kegiatan') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('registrations.mine')" :active="request()->routeIs('registrations.*')">
+                    {{ __('Kegiatan Saya') }}
+                </x-responsive-nav-link>
+            @endif
+
+            @if (auth()->user()->role === 'admin')
+                <x-responsive-nav-link :href="route('admin.events.index')" :active="request()->routeIs('admin.*')">
+                    {{ __('Kelola Kegiatan') }}
+                </x-responsive-nav-link>
+            @endif
+
             <x-responsive-nav-link :href="route('versions.index')" :active="request()->routeIs('versions.*')">
                 {{ __('Riwayat Dokumen') }}
             </x-responsive-nav-link>
