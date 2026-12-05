@@ -18,13 +18,6 @@
         <div class="min-h-screen bg-gray-100">
             @include('layouts.navigation')
 
-            <!-- pemanggil css fitur2 -->
-             <link rel="stylesheet" href="{{ asset('css/fitur2.css') }}">
-            </head>
-            <body class="font-sans antialiased">
-                <div class="min-h-screen bg-gray-100">
-                    @include('layouts.navigation')
-
             <!-- Page Heading -->
             @isset($header)
                 <header class="bg-white shadow">
@@ -39,9 +32,5 @@
                 {{ $slot }}
             </main>
         </div>
-
-        <!-- pemanggil js fitur2 -->
-         <script src="{{ asset('js/fitur2.js') }}"></script>
-         
     </body>
 </html>
