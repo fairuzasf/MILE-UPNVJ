@@ -114,7 +114,7 @@
                                         <span class="badge-urgent whitespace-nowrap">Segera Berakhir ({{ $deadline->due_at->diffForHumans() }})</span>
                                     @else
                                         <span class="text-xs font-semibold text-green-700 whitespace-nowrap">Aktif ({{ $deadline->due_at->diffForHumans() }})</span>
-                                    @endifs
+                                    @endif
                                 </td>
                                 @if(auth()->user()->role !== 'mahasiswa')
                                     <td class="text-xs">
