@@ -59,6 +59,11 @@ Sistem informasi terpusat berbasis Laravel 12 dan MySQL untuk mengelola kegiatan
    ```
    Akses aplikasi melalui `http://127.0.0.1:8000`. (Untuk produksi, jalankan `npm run build`.)
 
+   ## Pengingat Email Deadline Otomatis
+   Untuk menjalankan pengiriman email pengingat deadline secara manual di lokal (hasil email tersimpan di `storage/logs/laravel.log` jika `MAIL_MAILER=log`):
+   ```bash
+   php artisan mkwk:send-deadline-reminders
+
 ## Pembagian tugas
 
 | Nama | NIM | Peran | Bagian yang dikerjakan |

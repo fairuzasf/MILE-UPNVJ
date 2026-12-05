@@ -41,8 +41,7 @@ class Fitur2Seeder extends Seeder
                 'title'    => 'Materi & Panduan Penulisan Laporan Akhir Pasca Bimtek',
                 'event_id' => $eventBimtek?->id,
                 'user_id'  => $authorId,
-                'body'     => "Template laporan akhir PJBL mengikuti format resmi yang telah dibagikan pada sesi Bimbingan Teknis.\nUnggah berkas dalam format PDF maksimal 10 MB pada menu pengumpulan.",
-            ],
+                'body' => "Template laporan akhir PJBL mengikuti format resmi yang telah dibagikan pada sesi Bimbingan Teknis.\nUnggah berkas dalam format PDF maksimal 5 MB pada menu pengumpulan.",            ],
             [
                 'title'    => 'Peringatan Batas Waktu Unggah Luaran Akhir PJBL',
                 'event_id' => null,

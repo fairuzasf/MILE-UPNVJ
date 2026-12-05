@@ -9,15 +9,19 @@ use Illuminate\Support\Facades\Mail;
 
 class SendDeadlineReminders extends Command
 {
-    protected $signature = 'mkwk:send-deadline-reminders';
+    protected $signature = 'mkwk:send-deadline-reminders {--deadline_id=}'; 
     protected $description = 'Mengirim pengingat email otomatis ke mahasiswa yang belum submit dalam 24 jam sebelum deadline';
 
     public function handle(): int
     {
+        if ($deadlineId = $this->option('deadline_id')) {
+            $upcomingDeadlines = Deadline::where('id', $deadlineId)->get();
+        } else {
         $upcomingDeadlines = Deadline::where('due_at', '>', now())
             ->where('due_at', '<=', now()->addHours(24))
             ->whereNull('reminder_sent_at')
             ->get();
+        }
 
         if ($upcomingDeadlines->isEmpty()) {
             $this->info('Tidak ada deadline mendesak yang perlu dikirimkan pengingat.');

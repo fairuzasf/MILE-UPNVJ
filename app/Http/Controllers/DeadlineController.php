@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\deadline;
+use App\Models\Deadline;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 
 class DeadlineController extends Controller
 {
@@ -35,6 +36,17 @@ class DeadlineController extends Controller
 
         return redirect()->route('deadlines.index')
             ->with('success', 'Jadwal deadline berhasil ditambahkan!');
+    }
+
+    public function remind(Deadline $deadline)
+    {
+        Artisan::call('mkwk:send-deadline-reminders', [
+            '--deadline_id' => $deadline->id,
+        ]);
+
+        $deadline->update(['reminder_sent_at' => now()]);
+
+        return back()->with('success', 'Email pengingat untuk "' . $deadline->title . '" berhasil dikirim.');
     }
 
     public function destroy(Deadline $deadline)
