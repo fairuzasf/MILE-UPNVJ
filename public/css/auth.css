@@ -1,3 +1,10 @@
+:root {
+    --merah-utama: #dc2626;
+    --merah-muda: #fef2f2;
+    --putih-bersih: #ffffff;
+    --teks-gelap: #1f2937;
+}
+
 .auth-bg {
     background: linear-gradient(135deg, var(--merah-muda) 0%, var(--putih-bersih) 60%);
 }
