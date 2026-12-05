@@ -1,5 +1,4 @@
 <x-app-layout>
-    <link rel="stylesheet" href="{{ asset('css/fitur4.css') }}">
 
     <div class="navbar-merah-putih py-4 px-6 mb-6 shadow">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
@@ -105,5 +104,4 @@
             @endif
         </div>
     </div>
-    <script src="{{ asset('js/fitur4.js') }}"></script>
 </x-app-layout>
