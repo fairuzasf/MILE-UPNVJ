@@ -9,4 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 // Scheduler otomatis untuk pengingat deadline MKWK
-Schedule::command('mkwk:send-deadline-reminders')->dailyAt('08:00');
+Schedule::command('mkwk:send-deadline-reminders')->hourly();

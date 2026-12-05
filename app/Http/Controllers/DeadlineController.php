@@ -40,15 +40,19 @@ class DeadlineController extends Controller
 
     public function remind(Deadline $deadline)
     {
-        Artisan::call('mkwk:send-deadline-reminders', [
+        abort_if($deadline->due_at->isPast(), 422, 'Deadline ini sudah lewat.');
+
+        $exitCode = Artisan::call('mkwk:send-deadline-reminders', [
             '--deadline_id' => $deadline->id,
         ]);
 
-        $deadline->update(['reminder_sent_at' => now()]);
+        if ($exitCode !== 0) {
+            return back()->withErrors(['remind' => 'Pengiriman pengingat gagal. Cek storage/logs/laravel.log.']);
+        }
 
-        return back()->with('success', 'Email pengingat untuk "' . $deadline->title . '" berhasil dikirim.');
+        return back()->with('success', trim(Artisan::output()) ?: 'Perintah pengingat dijalankan.');
     }
-
+    
     public function destroy(Deadline $deadline)
     {
         $deadline->delete();

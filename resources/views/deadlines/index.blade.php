@@ -103,7 +103,7 @@
                                         <span class="badge-kegiatan whitespace-nowrap">KEGIATAN</span>
                                     @endif
                                 </td>
-                                </td>
+                                
                                 <td class="font-medium">
                                     {{ $deadline->due_at->translatedFormat('d M Y, H:i') }} WIB
                                 </td>
@@ -114,7 +114,7 @@
                                         <span class="badge-urgent whitespace-nowrap">Segera Berakhir ({{ $deadline->due_at->diffForHumans() }})</span>
                                     @else
                                         <span class="text-xs font-semibold text-green-700 whitespace-nowrap">Aktif ({{ $deadline->due_at->diffForHumans() }})</span>
-                                    @endif
+                                    @endifs
                                 </td>
                                 @if(auth()->user()->role !== 'mahasiswa')
                                     <td class="text-xs">

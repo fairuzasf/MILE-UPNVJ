@@ -63,6 +63,8 @@ Sistem informasi terpusat berbasis Laravel 12 dan MySQL untuk mengelola kegiatan
    Untuk menjalankan pengiriman email pengingat deadline secara manual di lokal (hasil email tersimpan di `storage/logs/laravel.log` jika `MAIL_MAILER=log`):
    ```bash
    php artisan mkwk:send-deadline-reminders
+   ```
+   (Scheduler otomatis terdaftar di `routes/console.php` untuk berjalan setiap jam).
 
 ## Pembagian tugas
 

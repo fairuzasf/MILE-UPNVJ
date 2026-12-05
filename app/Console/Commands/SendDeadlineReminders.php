@@ -31,6 +31,11 @@ class SendDeadlineReminders extends Command
         foreach ($upcomingDeadlines as $deadline) {
             $students = $deadline->usersWhoHaveNotSubmitted();
 
+            if ($students->isEmpty()) {
+                $this->info("Semua mahasiswa sudah mengumpulkan untuk: {$deadline->title}");
+                continue;
+            }
+
             foreach ($students as $student) {
                 Mail::to($student->email)->send(new DeadlineReminderMail($student, $deadline));
             }
