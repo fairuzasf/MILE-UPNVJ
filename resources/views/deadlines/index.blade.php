@@ -96,12 +96,13 @@
                                 <td class="font-bold text-gray-900">{{ $deadline->title }}</td>
                                 <td>
                                     @if($deadline->type === 'proposal')
-                                        <span class="badge-pjbl">PROPOSAL PJBL</span>
+                                        <span class="badge-pjbl whitespace-nowrap">PROPOSAL PJBL</span>
                                     @elseif($deadline->type === 'laporan_akhir')
-                                        <span class="badge-pjbl">LAPORAN AKHIR</span>
+                                        <span class="badge-pjbl whitespace-nowrap">LAPORAN AKHIR</span>
                                     @else
-                                        <span class="badge-kegiatan">KEGIATAN</span>
+                                        <span class="badge-kegiatan whitespace-nowrap">KEGIATAN</span>
                                     @endif
+                                </td>
                                 </td>
                                 <td class="font-medium">
                                     {{ $deadline->due_at->translatedFormat('d M Y, H:i') }} WIB
