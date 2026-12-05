@@ -1,4 +1,13 @@
-/* Fitur 1: pendaftaran kegiatan */
+:root {
+    --merah-utama: #dc2626;
+    --merah-gelap: #b91c1c;
+    --merah-muda: #fef2f2;
+    --putih-bersih: #ffffff;
+    --teks-gelap: #1f2937;
+    --teks-abu: #6b7280;
+    --abu-garis: #e5e7eb;
+}
+
 .f1-event-grid {
     display: grid;
     gap: 1rem;
