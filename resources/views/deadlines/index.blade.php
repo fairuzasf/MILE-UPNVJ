@@ -109,11 +109,11 @@
                                 </td>
                                 <td>
                                     @if($isPassed)
-                                        <span class="text-xs font-semibold text-gray-400">Terlewat</span>
+                                        <span class="text-xs font-semibold text-gray-400 whitespace-nowrap">Terlewat</span>
                                     @elseif($isUrgent)
-                                        <span class="badge-urgent">Segera Berakhir ({{ $deadline->due_at->diffForHumans() }})</span>
+                                        <span class="badge-urgent whitespace-nowrap">Segera Berakhir ({{ $deadline->due_at->diffForHumans() }})</span>
                                     @else
-                                        <span class="text-xs font-semibold text-green-700">Aktif ({{ $deadline->due_at->diffForHumans() }})</span>
+                                        <span class="text-xs font-semibold text-green-700 whitespace-nowrap">Aktif ({{ $deadline->due_at->diffForHumans() }})</span>
                                     @endif
                                 </td>
                                 @if(auth()->user()->role !== 'mahasiswa')
