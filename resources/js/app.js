@@ -1,7 +1,6 @@
 import './bootstrap';
 import './fitur4';
-import '../css/fitur2.css';
-import './fitur2.js';
+import '../css/deadline.css';
 import './deadline.js';
 
 import Alpine from 'alpinejs';
