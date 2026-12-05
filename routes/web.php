@@ -34,15 +34,20 @@ Route::middleware('auth')->group(function () {
     Route::delete('/revisi/{id}', [DokumenRevisiController::class, 'destroy'])->name('riwayat.destroy');
     Route::get('/revisi/{id}/download', [DokumenRevisiController::class, 'download'])->name('riwayat.download');
 
-    // Pengumuman
+    // Pengumuman & Deadline (Akses baca untuk semua user login)
     Route::get('/pengumuman', [AnnouncementController::class, 'index'])->name('announcements.index');
-    Route::post('/pengumuman', [AnnouncementController::class, 'store'])->name('announcements.store');
-    Route::delete('/pengumuman/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
-
-    // Deadline Kegiatan & PJBL
     Route::get('/deadline', [DeadlineController::class, 'index'])->name('deadlines.index');
-    Route::post('/deadline', [DeadlineController::class, 'store'])->name('deadlines.store');
-    Route::delete('/deadline/{deadline}', [DeadlineController::class, 'destroy'])->name('deadlines.destroy');
+
+    // Tambah, hapus, dan kirim pengingat (Khusus Admin & Dosen)
+    Route::middleware(['role:admin,dosen'])->group(function () {
+        Route::post('/pengumuman', [AnnouncementController::class, 'store'])->name('announcements.store');
+        Route::delete('/pengumuman/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
+
+        Route::post('/deadline', [DeadlineController::class, 'store'])->name('deadlines.store');
+        Route::post('/deadline/{deadline}/remind', [DeadlineController::class, 'remind'])->name('deadlines.remind');
+        Route::delete('/deadline/{deadline}', [DeadlineController::class, 'destroy'])->name('deadlines.destroy');
+    });
+
 });
 
 require __DIR__.'/auth.php';
