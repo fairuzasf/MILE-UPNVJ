@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class ReportArchive extends Model
@@ -36,6 +37,11 @@ class ReportArchive extends Model
         ];
     }
 
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('is_published', true);
+    }
+
     public function submission()
     {
         return $this->belongsTo(Submission::class, 'submission_id', 'id');
@@ -44,10 +50,5 @@ class ReportArchive extends Model
     public function uploader()
     {
         return $this->belongsTo(User::class, 'uploaded_by', 'id');
-    }
-
-    public function scopePublished($query)
-    {
-        return $query->where('is_published', true);
     }
 }
