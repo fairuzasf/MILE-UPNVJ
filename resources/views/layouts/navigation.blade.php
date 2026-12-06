@@ -44,6 +44,12 @@
                     <x-nav-link :href="route('izin.index')" :active="request()->routeIs('izin.*')">
                         {{ __('Pengajuan Izin') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('izin.index')" :active="request()->routeIs('izin.*')">
+                        {{ __('Pengajuan Izin') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('deadlines.index')" :active="request()->routeIs('deadlines.*')">
+                        {{ __('Deadline') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -126,6 +132,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('izin.index')" :active="request()->routeIs('izin.*')">
                 {{ __('Pengajuan Izin') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('deadlines.index')" :active="request()->routeIs('deadlines.*')">
+                {{ __('Deadline') }}
             </x-responsive-nav-link>
         </div>
 
