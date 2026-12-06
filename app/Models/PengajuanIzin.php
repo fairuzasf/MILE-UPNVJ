@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PengajuanIzin extends Model
 {
@@ -25,7 +26,7 @@ class PengajuanIzin extends Model
         'catatan_scan',
     ];
 
-   protected function casts(): array
+    protected function casts(): array
     {
         return [
             'tanggal_kegiatan' => 'date',

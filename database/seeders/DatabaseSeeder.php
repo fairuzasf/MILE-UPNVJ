@@ -36,7 +36,10 @@ class DatabaseSeeder extends Seeder
             RegistrationSeeder::class,
             Fitur2Seeder::class,
             Fitur4Seeder::class,
+            PengajuanIzinSeeder::class,
         ]);
             // anggota lain menambahkan seeder fiturnya sendiri di sini
+        
     }
+    
 }
