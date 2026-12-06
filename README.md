@@ -1,6 +1,6 @@
 # MILE-UPNVJ — Website Pusat Kegiatan MKWK UPN "Veteran" Jakarta
 
-Sistem informasi terpusat berbasis Laravel 12 dan MySQL untuk mengelola kegiatan Mata Kuliah Wajib Umum (MKWK) UPN "Veteran" Jakarta, mencakup pendaftaran kegiatan, pengumuman dan deadline, pengumpulan serta revisi dokumen PJBL, riwayat versi dokumen & arsip laporan PJBL, serta pengajuan surat izin.
+Sistem informasi terpusat berbasis Laravel 12 dan MySQL untuk mengelola kegiatan Mata Kuliah Wajib Kurikulum (MKWK) UPN "Veteran" Jakarta, mencakup pendaftaran kegiatan, pengumuman dan deadline, pengumpulan serta revisi dokumen PJBL, riwayat versi dokumen & arsip laporan PJBL, serta pengajuan surat izin.
 
 ## Prasyarat
 
