@@ -1,21 +1,59 @@
 /* Styling fitur dokumen dan revisi MILE-UPNVJ */
-/* Menandai catatan revisi paling baru agar lebih mudah dikenali */
 .revisi-item-terbaru {
-    background-color: 4px solid #eef2ff; /* Warna latar belakang yang berbeda */
-    border-left: 4px solid #4f46e5; /* Garis tepi kiri untuk menandai */
+    background-color: #fef2f2;
+    border-left: 4px solid #dc2626;
 }
-/* Indikator batas karakter saat mendekati maksimal 1000 karakter */
+
 .revisi-counter-warn {
-    color: #b45309; /* Warna teks peringatan */
-    font-weight: 600; /* Menebalkan teks */
-}
-.revisi-counter-over {
-    color: #dc2626; 
+    color: #b45309;
     font-weight: 600;
 }
-/* Merapikan tampilan saat halaman detail dokumen dicetak */
+
+.revisi-counter-over {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.card-mkwk {
+    border-color: #fecaca;
+}
+
+.table-mkwk thead {
+    background-color: #fef2f2;
+    color: #7f1d1d;
+}
+
+.btn-merah {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.btn-merah:hover {
+    background-color: #b91c1c;
+}
+
+.btn-putih {
+    background-color: #ffffff;
+    color: #991b1b;
+    border-color: #fca5a5;
+}
+
+.btn-putih:hover {
+    background-color: #fef2f2;
+}
+
+.badge-pjbl {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-kegiatan {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
 @media print {
-    header, 
+    header,
     form[action*="revisions"],
     button,
     a[href*="submissions"] {
