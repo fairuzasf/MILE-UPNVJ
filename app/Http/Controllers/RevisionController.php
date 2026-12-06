@@ -18,11 +18,10 @@ class RevisionController extends Controller
         $user = $request->user();
 
         $allowed = $user->isAdmin()
-            || (int) $submission->user_id === (int) $user->id
-            || (int) $submission->dosen_id === (int) $user->id;
+            || ($user->isDosen() && (int) $submission->dosen_id === (int) $user->id);
 
         if (! $allowed) {
-            abort(403, 'Anda tidak berhak menambahkan catatan revisi pada dokumen ini.');
+            abort(403, 'Hanya dosen pembimbing atau admin yang berhak menambahkan catatan revisi.');
         }
 
         $validated = $request->validate([
@@ -57,11 +56,8 @@ class RevisionController extends Controller
 
         $submission->refresh()->load(['user', 'dosen']);
 
-        // Kirim notifikasi ke mahasiswa pemilik jika yang bertindak bukan mahasiswa itu sendiri,
-        // atau ke dosen pembimbing jika mahasiswa pemilik yang menambahkan catatan.
-        $penerima = (int) $user->id === (int) $submission->user_id
-            ? $submission->dosen
-            : $submission->user;
+        // Kirim notifikasi ke mahasiswa pemilik dokumen 
+        $penerima = $submission->user;
 
         if ($penerima && ! empty($penerima->email)) {
             try {

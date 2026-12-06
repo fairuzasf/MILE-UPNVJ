@@ -7,8 +7,14 @@
     </x-slot>
     @php
         $authUser = auth()->user();
-        $canRevise = $authUser && ($authUser->isAdmin() || (int) $submission->user_id === (int) $authUser->id || (int) $submission->dosen_id === (int) $authUser->id);
-        $canUpdateStatus = $authUser && ($authUser->isAdmin() || ($authUser->isDosen() && (int) $submission->dosen_id === (int) $authUser->id));
+        $canRevise = $authUser && (
+            $authUser->isAdmin()
+            || ($authUser->isDosen() && (int) $submission->dosen_id === (int) $authUser->id)
+        );
+        $canUpdateStatus = $authUser && (
+            $authUser->isAdmin()
+            || ($authUser->isDosen() && (int) $submission->dosen_id === (int) $authUser->id)
+        );
         [$badgeClass, $statusLabel] = match ($submission->status) {
             'disetujui' => ['bg-emerald-100 text-emerald-800 border-emerald-200', 'Disetujui'],
             'direvisi'  => ['bg-amber-100 text-amber-800 border-amber-200', 'Direvisi'],
