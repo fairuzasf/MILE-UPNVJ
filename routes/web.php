@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PengajuanIzinController; // Tambahkan ini untuk mengimpor controller PengajuanIzin
+use App\Http\Controllers\DokumenRevisiController; // Impor controller Riwayat Dokumen (Attar)
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\DeadlineController;
 
 Route::get('/', function () {
     if (auth()->check()) {
