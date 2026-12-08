@@ -78,7 +78,7 @@ class PengajuanIzinController extends Controller
             'hasil_ekstraksi_teks' => $extractedText,
             'skor_kelayakan'       => $hasilScan['skor'],
             'status'               => 'menunggu',
-            'catatan_scan'         => $hasilScan['catatan'],
+            'catatan_scan'         => null,
         ]);
 
         return redirect()->route('izin.index')

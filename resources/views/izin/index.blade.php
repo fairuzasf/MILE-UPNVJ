@@ -214,15 +214,15 @@
                                 </td>
 
                                 {{-- Hasil Analisis PDF + Catatan Admin --}}
-                                <td class="px-4 py-3 text-gray-700 max-w-xs space-y-1">
-                                    <div class="text-xs">{{ $item->catatan_scan }}</div>
-                                    @if ($item->catatan_admin)
-                                        <div style="background-color: #f8fafc; border-left: 3px solid #2563eb;"
-                                            class="px-2 py-1 text-xs text-gray-800 rounded-r">
-                                            <strong>Catatan Admin:</strong> {{ $item->catatan_admin }}
-                                        </div>
-                                    @endif
-                                </td>
+                                <td class="px-4 py-3 text-gray-600 max-w-xs">
+                                @if ($item->catatan_admin)
+                                    <div class="pl-2 border-l-2 border-indigo-500 text-gray-800">
+                                        <span class="font-semibold">Catatan Admin:</span> {{ $item->catatan_admin }}
+                                    </div>
+                                @else
+                                    <span class="text-gray-400 italic">-</span>
+                                @endif
+                            </td>
 
                                 {{-- Dokumen & Aksi --}}
                                 <td class="px-4 py-3 whitespace-nowrap space-y-2">
