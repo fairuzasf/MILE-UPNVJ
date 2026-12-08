@@ -104,7 +104,6 @@
                                         <span class="badge-kegiatan whitespace-nowrap">KEGIATAN</span>
                                     @endif
                                 </td>
-                                
                                 <td class="font-medium">
                                     {{ $deadline->due_at->translatedFormat('d M Y, H:i') }} WIB
                                 </td>
@@ -129,10 +128,12 @@
                                     </td>
                                     <td class="text-right">
                                         <div class="inline-flex items-center justify-end gap-2">
-                                            <form action="{{ route('deadlines.remind', $deadline) }}" method="POST" onsubmit="return confirm('Kirim email pengingat sekarang ke mahasiswa yang belum mengumpulkan?')">
-                                                @csrf
-                                                <button type="submit" class="btn-merah !py-1 !px-2.5 !text-xs">Kirim Email</button>
-                                            </form>
+                                            @if(! $isPassed)
+                                                <form action="{{ route('deadlines.remind', $deadline) }}" method="POST" onsubmit="return confirm('Kirim email pengingat sekarang ke mahasiswa yang belum mengumpulkan?')">
+                                                    @csrf
+                                                    <button type="submit" class="btn-merah !py-1 !px-2.5 !text-xs">Kirim Email</button>
+                                                </form>
+                                            @endif
                                             <form action="{{ route('deadlines.destroy', $deadline) }}" method="POST" onsubmit="return confirm('Hapus deadline ini?')">
                                                 @csrf
                                                 @method('DELETE')
