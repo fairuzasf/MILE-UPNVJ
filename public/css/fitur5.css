@@ -1,27 +1,25 @@
 :root {
-    --mkwk-berry: #8d193c;
-    --mkwk-berry-hover: #69122c;
-    --mkwk-rose: #fce8ef;
-    --mkwk-surface: #fff;
-    --mkwk-line: #d9d4d8;
+    --warna-utama: #8d193c;
+    --mkwk-hover: #69122c;
+    --merah-rosey: #fce8ef;
+    --putih-bersih: #fff;
+    --warna-garis: #d9d4d8;
     --mkwk-radius: 14px;
 }
 
 .mkwk-izin #drop-zone { border-color: #c38a9e; border-radius: var(--mkwk-radius); background: #fff7fa; }
 
-.mkwk-izin #drop-zone:is(:hover, :focus-within, .is-dragging) { border-color: var(--mkwk-berry); background: var(--mkwk-rose); }
+.mkwk-izin #drop-zone:is(:hover, :focus-within, .is-dragging) { border-color: var(--warna-utama); background: var(--merah-rosey); }
 
-.mkwk-izin #file-preview-card { border-color: var(--mkwk-line); background: #fff7fa; }
+.mkwk-izin #file-preview-card { border-color: var(--warna-garis); background: #fff7fa; }
+.halaman-mkwk .mkwk-izin #browse-btn { border: 1px solid var(--warna-utama); color: var(--warna-utama); background: var(--putih-bersih); }
 
-.mkwk-shell .mkwk-izin #browse-btn { border: 1px solid var(--mkwk-berry); color: var(--mkwk-berry); background: var(--mkwk-surface); }
+.halaman-mkwk .mkwk-izin #browse-btn:hover { background: var(--merah-rosey); }
 
-.mkwk-shell .mkwk-izin #browse-btn:hover { background: var(--mkwk-rose); }
+.halaman-mkwk .mkwk-izin .mkwk-izin-submit { border: 1px solid var(--warna-utama); color: var(--putih-bersih); background: var(--warna-utama); }
 
-.mkwk-shell .mkwk-izin .mkwk-izin-submit { border: 1px solid var(--mkwk-berry); color: var(--mkwk-surface); background: var(--mkwk-berry); }
+.halaman-mkwk .mkwk-izin .mkwk-izin-submit:hover { border-color: var(--mkwk-hover); background: var(--mkwk-hover); }
+.mkwk-izin :is(#browse-btn, .mkwk-izin-submit):focus-visible { outline: 2px solid var(--warna-utama); outline-offset: 2px; }
 
-.mkwk-shell .mkwk-izin .mkwk-izin-submit:hover { border-color: var(--mkwk-berry-hover); background: var(--mkwk-berry-hover); }
-
-.mkwk-izin :is(#browse-btn, .mkwk-izin-submit):focus-visible { outline: 2px solid var(--mkwk-berry); outline-offset: 2px; }
-
-.mkwk-izin table thead { background: var(--mkwk-rose); }
+.mkwk-izin table thead { background: var(--merah-rosey); }
 .mkwk-izin table tbody tr:hover { background: #fff7fa; }
