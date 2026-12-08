@@ -1,0 +1,27 @@
+:root {
+    --mkwk-berry: #8d193c;
+    --mkwk-berry-hover: #69122c;
+    --mkwk-rose: #fce8ef;
+    --mkwk-surface: #fff;
+    --mkwk-line: #d9d4d8;
+    --mkwk-radius: 14px;
+}
+
+.mkwk-izin #drop-zone { border-color: #c38a9e; border-radius: var(--mkwk-radius); background: #fff7fa; }
+
+.mkwk-izin #drop-zone:is(:hover, :focus-within, .is-dragging) { border-color: var(--mkwk-berry); background: var(--mkwk-rose); }
+
+.mkwk-izin #file-preview-card { border-color: var(--mkwk-line); background: #fff7fa; }
+
+.mkwk-shell .mkwk-izin #browse-btn { border: 1px solid var(--mkwk-berry); color: var(--mkwk-berry); background: var(--mkwk-surface); }
+
+.mkwk-shell .mkwk-izin #browse-btn:hover { background: var(--mkwk-rose); }
+
+.mkwk-shell .mkwk-izin .mkwk-izin-submit { border: 1px solid var(--mkwk-berry); color: var(--mkwk-surface); background: var(--mkwk-berry); }
+
+.mkwk-shell .mkwk-izin .mkwk-izin-submit:hover { border-color: var(--mkwk-berry-hover); background: var(--mkwk-berry-hover); }
+
+.mkwk-izin :is(#browse-btn, .mkwk-izin-submit):focus-visible { outline: 2px solid var(--mkwk-berry); outline-offset: 2px; }
+
+.mkwk-izin table thead { background: var(--mkwk-rose); }
+.mkwk-izin table tbody tr:hover { background: #fff7fa; }
