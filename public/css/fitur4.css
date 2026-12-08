@@ -1,191 +1,56 @@
 :root {
-    --mkwk-berry: #8d193c;
-    --mkwk-berry-hover: #69122c;
-    --mkwk-rose: #fce8ef;
-    --mkwk-surface: #fff;
-    --mkwk-ink: #17141a;
-    --mkwk-muted: #554d56;
-    --mkwk-line: #d9d4d8;
+    --warna-utama: #8d193c;
+    --mkwk-hover: #69122c;
+    --merah-rosey: #fce8ef;
+    --putih-bersih: #fff;
+    --warna-garis: #d9d4d8;
     --mkwk-radius: 14px;
-    --mkwk-danger-bg: #fef2f2;
     --mkwk-danger-text: #991b1b;
-    --mkwk-danger-line: #fecaca;
-    --mkwk-tone-line: #eac4d2;
+    --garis-rosey: #eac4d2;
 }
 
-.f4-container { max-width: 1050px; margin: 24px auto; padding: 0 16px; }
-
-.f4-card {
-    background-color: var(--mkwk-surface);
-    border: 1px solid var(--mkwk-line);
-    border-top: 4px solid var(--mkwk-berry);
-    border-radius: 0.75rem;
-    padding: 1.25rem;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+.halaman-mkwk main .revisi-item-terbaru {
+    background-color: var(--merah-rosey); border-left: 4px solid var(--warna-utama);
 }
 
-.f4-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--mkwk-ink);
-    margin-bottom: 0.35rem;
+.halaman-mkwk main .revisi-counter-warn { color: #b45309; font-weight: 600; }
+.halaman-mkwk main .revisi-counter-over { color: var(--mkwk-danger-text); font-weight: 600; }
+
+.halaman-mkwk main .card-mkwk {
+    border: 1px solid var(--warna-garis); border-radius: var(--mkwk-radius); }
+
+.halaman-mkwk main .table-mkwk thead {
+    background-color: var(--warna-utama);
+    color: var(--putih-bersih);
 }
 
-.f4-subtitle { font-size: 0.9rem; color: var(--mkwk-muted); margin-bottom: 1rem; }
+.halaman-mkwk main .btn-merah {
+    background-color: var(--warna-utama); color: var(--putih-bersih); }
 
-.f4-stat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin-bottom: 1.25rem;
+.halaman-mkwk main .btn-merah:hover {
+    background-color: var(--mkwk-hover); }
+.halaman-mkwk main .btn-putih {
+    background-color: var(--putih-bersih); color: var(--mkwk-hover);
+    border-color: var(--garis-rosey); }
+
+.halaman-mkwk main .btn-putih:hover { background-color: var(--merah-rosey); }
+
+.halaman-mkwk main .badge-pjbl {
+    background-color: var(--merah-rosey); color: var(--mkwk-hover); }
+
+.halaman-mkwk main .badge-kegiatan {
+    background-color: var(--merah-rosey); color: var(--mkwk-hover); }
+@media print {
+    header,
+    form[action*="revisions"],
+    button,
+    a[href*="submissions"] {
+        display: none !important;
+    }
+
+    body {
+        background: var(--putih-bersih) !important;
+    }
 }
 
-.f4-stat-box {
-    background-color: var(--mkwk-surface);
-    border: 1px solid var(--mkwk-tone-line);
-    border-left: 5px solid var(--mkwk-berry);
-    border-radius: 0.65rem;
-    padding: 1rem;
-    text-align: center;
-}
-
-.f4-stat-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--mkwk-muted);
-    text-transform: uppercase;
-}
-
-.f4-stat-value {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--mkwk-ink);
-    margin-top: 0.25rem;
-}
-
-.f4-form-group { margin-bottom: 0.85rem; }
-
-.f4-label {
-    display: block;
-    font-weight: 600;
-    color: var(--mkwk-ink);
-    margin-bottom: 0.35rem;
-    font-size: 0.9rem;
-}
-
-.f4-input {
-    width: 100%;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--mkwk-line);
-    border-radius: 0.5rem;
-    font-size: 0.9rem;
-}
-
-.f4-input:focus { border-color: var(--mkwk-berry); outline: none; box-shadow: 0 0 0 3px #8d193c26; }
-
-.f4-search-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-
-.f4-badge {
-    background-color: var(--mkwk-berry);
-    color: var(--mkwk-surface);
-    padding: 0.2rem 0.65rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-}
-
-.f4-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
-
-.f4-table th {
-    background-color: var(--mkwk-berry);
-    color: var(--mkwk-surface);
-    padding: 0.75rem 1rem;
-    text-align: left;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-}
-
-.f4-table td { padding: 0.75rem 1rem; border-bottom: 1px solid #f3f4f6; }
-
-.f4-table tbody tr:hover { background-color: var(--mkwk-rose); }
-
-.f4-empty { text-align: center; padding: 1.25rem; color: var(--mkwk-muted); }
-
-.f4-btn {
-    background-color: var(--mkwk-berry);
-    color: var(--mkwk-surface);
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--mkwk-berry);
-    border-radius: 0.5rem;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.875rem;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.f4-btn:hover { background-color: var(--mkwk-berry-hover); }
-
-.f4-btn-outline {
-    background-color: var(--mkwk-surface);
-    color: var(--mkwk-berry);
-    border: 1.5px solid var(--mkwk-berry);
-    padding: 0.4rem 0.85rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.f4-btn-outline:hover { background-color: var(--mkwk-rose); }
-
-.f4-btn-danger-link {
-    color: var(--mkwk-danger-text);
-    background: none;
-    border: none;
-    cursor: pointer;
-    margin-left: 0.5rem;
-    font-weight: 600;
-    font-size: 0.85rem;
-}
-
-.f4-alert-success {
-    background-color: #dcfce7;
-    color: #166534;
-    border: 1px solid #86efac;
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    margin-bottom: 1rem;
-}
-
-.f4-alert-error {
-    background-color: var(--mkwk-danger-bg);
-    color: var(--mkwk-danger-text);
-    border: 1px solid var(--mkwk-danger-line);
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    margin-bottom: 1rem;
-}
-
-.f4-inline-form { display: inline; }
-
-.f4-pagination { margin-top: 1rem; }
-
-.mkwk-shell .mkwk-archive-filter {
-    padding: 1rem;
-    background: var(--mkwk-surface);
-    border: 1px solid var(--mkwk-line);
-    border-top: 3px solid var(--mkwk-berry);
-    border-radius: var(--mkwk-radius);
-}
-
-.mkwk-shell .mkwk-version-note {
-    padding: .75rem 1rem;
-    background: var(--mkwk-rose);
-    border-left: 4px solid var(--mkwk-berry);
-    border-radius: .5rem;
-}
-
-.mkwk-shell .mkwk-archive-table tbody tr:hover { background: var(--mkwk-rose); }
+.halaman-mkwk main .mkwk-tag { background: var(--merah-rosey); color: var(--mkwk-hover); }
