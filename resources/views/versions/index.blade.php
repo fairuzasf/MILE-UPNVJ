@@ -3,7 +3,7 @@
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">Riwayat Versi Dokumen PJBL</h2>
     </x-slot>
 
-    <div class="py-8 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div class="w-full px-4 sm:px-6 lg:px-10 space-y-6">
         <form method="GET" action="{{ route('versions.index') }}" class="card-mkwk flex flex-wrap gap-3 items-center">
             <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul proposal/laporan..."
                 class="flex-1 min-w-[220px] rounded-md border-gray-300 text-sm">
