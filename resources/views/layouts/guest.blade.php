@@ -21,7 +21,7 @@
                 <a href="/" class="auth-brand">Mile-UPNVJ</a>
             </div>
             
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 overflow-hidden auth-card">
+            <div class="w-full sm:max-w-md mt-6 px-6 py-4 overflow-hidden auth-card sm:min-h-[480px] flex flex-col justify-center">
                 {{ $slot }}
             </div>
         </div>
