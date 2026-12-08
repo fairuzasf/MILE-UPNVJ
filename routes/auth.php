@@ -15,6 +15,10 @@ use App\Http\Controllers\Auth\GoogleAuthController;
 Route::middleware('guest')->group(function () {
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
+    
+    if (app()->environment('local')) {
+        Route::post('login', [AuthenticatedSessionController::class, 'store']);
+    }    
 
     Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])
         ->name('google.redirect'); 
