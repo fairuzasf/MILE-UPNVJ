@@ -1,6 +1,7 @@
 <x-app-layout>
+    <link rel="stylesheet" href="{{ asset('css/fitur2.css') }}">
     <div class="navbar-merah-putih py-4 px-6 mb-6 shadow">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+        <div class="max-w-full mx-auto flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
             <div>
                 <h1 class="text-xl font-bold">Jadwal & Deadline Kegiatan / PJBL</h1>
                 <p class="text-xs text-red-100">Monitoring tenggat waktu luaran dan pengingat email otomatis</p>
@@ -13,7 +14,7 @@
         </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pb-12">
+    <div class="w-full px-4 sm:px-6 lg:px-10 space-y-6 pb-12">
         @if (session('success'))
             <div class="alert-auto-hide bg-green-50 border border-green-300 text-green-800 px-4 py-3 rounded-lg text-sm">
                 {{ session('success') }}
