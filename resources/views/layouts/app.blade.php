@@ -28,7 +28,8 @@
                     'admin.events.index',
                     'versions.index',
                     'archives.index',
-                    'izin.index'
+                    'izin.index',
+                    'profile.edit'
                 );
             @endphp
         
