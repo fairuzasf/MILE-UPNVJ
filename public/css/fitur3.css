@@ -1,56 +1,45 @@
-/* Styling fitur dokumen dan revisi MILE-UPNVJ */
-.revisi-item-terbaru {
-    background-color: #fef2f2;
-    border-left: 4px solid #dc2626;
+:root {
+    --mkwk-berry: #8d193c;
+    --mkwk-berry-hover: #69122c;
+    --mkwk-rose: #fce8ef;
+    --mkwk-surface: #fff;
+    --mkwk-line: #d9d4d8;
+    --mkwk-radius: 14px;
+    --mkwk-danger-text: #991b1b;
+    --mkwk-tone-line: #eac4d2;
 }
 
-.revisi-counter-warn {
-    color: #b45309;
-    font-weight: 600;
+.mkwk-shell main .revisi-item-terbaru { 
+    background-color: var(--mkwk-rose); border-left: 4px solid var(--mkwk-berry); 
 }
 
-.revisi-counter-over {
-    color: #dc2626;
-    font-weight: 600;
-}
+.mkwk-shell main .revisi-counter-warn { color: #b45309; font-weight: 600; }
 
-.card-mkwk {
-    border-color: #fecaca;
-}
+.mkwk-shell main .revisi-counter-over { color: var(--mkwk-danger-text); font-weight: 600; }
 
-.table-mkwk thead {
-    background-color: #fef2f2;
-    color: #7f1d1d;
-}
+.mkwk-shell main .card-mkwk { 
+    border: 1px solid var(--mkwk-line); border-radius: var(--mkwk-radius); }
 
-.btn-merah {
-    background-color: #dc2626;
-    color: #ffffff;
-}
+.mkwk-shell main .table-mkwk thead { 
+    background-color: var(--mkwk-rose); color: var(--mkwk-berry-hover); }
 
-.btn-merah:hover {
-    background-color: #b91c1c;
-}
+.mkwk-shell main .btn-merah { 
+    background-color: var(--mkwk-berry); color: var(--mkwk-surface); }
 
-.btn-putih {
-    background-color: #ffffff;
-    color: #991b1b;
-    border-color: #fca5a5;
-}
+.mkwk-shell main .btn-merah:hover { 
+    background-color: var(--mkwk-berry-hover); }
 
-.btn-putih:hover {
-    background-color: #fef2f2;
-}
+.mkwk-shell main .btn-putih { 
+    background-color: var(--mkwk-surface); color: var(--mkwk-berry-hover); 
+    border-color: var(--mkwk-tone-line); }
 
-.badge-pjbl {
-    background-color: #fee2e2;
-    color: #991b1b;
-}
+.mkwk-shell main .btn-putih:hover { background-color: var(--mkwk-rose); }
 
-.badge-kegiatan {
-    background-color: #fef3c7;
-    color: #92400e;
-}
+.mkwk-shell main .badge-pjbl { 
+    background-color: var(--mkwk-rose); color: var(--mkwk-berry-hover); }
+
+.mkwk-shell main .badge-kegiatan { 
+    background-color: var(--mkwk-rose); color: var(--mkwk-berry-hover); }
 
 @media print {
     header,
@@ -61,6 +50,8 @@
     }
 
     body {
-        background: #ffffff !important;
+        background: var(--mkwk-surface) !important;
     }
 }
+
+.mkwk-shell main .mkwk-tag { background: var(--mkwk-rose); color: var(--mkwk-berry-hover); }
