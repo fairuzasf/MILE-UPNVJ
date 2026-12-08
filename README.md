@@ -1,77 +1,86 @@
-# MILE-UPNVJ — Website Pusat Kegiatan MKWK UPN "Veteran" Jakarta
+# MILE-UPNVJ
 
-Sistem informasi terpusat berbasis Laravel 12 dan MySQL untuk mengelola kegiatan Mata Kuliah Wajib Kurikulum (MKWK) UPN "Veteran" Jakarta, mencakup pendaftaran kegiatan, pengumuman dan deadline, pengumpulan serta revisi dokumen PJBL, riwayat versi dokumen & arsip laporan PJBL, serta pengajuan surat izin.
+MILE-UPNVJ (MKWK Integrated Learning Environment UPNVJ) adalah portal untuk mengelola kegiatan, tenggat, dokumen PJBL, dan pengajuan izin di UPN “Veteran” Jakarta. Aplikasi ini menggunakan Laravel 12, MySQL, Blade, Tailwind CSS, dan Laravel Socialite untuk login Google.
 
 ## Prasyarat
 
-- PHP >= 8.2
-- Composer
-- Node.js & npm
-- MySQL / MariaDB (buat database kosong bernama `db_mkwk`)
+- Git, PHP 8.2 atau lebih baru, dan Composer.
+- Ekstensi PHP untuk Laravel dan MySQL (termasuk `pdo_mysql`).
+- Node.js 22.12 atau lebih baru dan npm untuk Vite.
+- MySQL atau MariaDB yang berjalan.
+- Kredensial OAuth Google bertipe **Web application**.
 
-## Langkah Pemasangan dari Nol
+## Pemasangan dari nol
 
-1. **Clone repositori**
-   ```bash
-   git clone https://github.com/fairuzasf/MILE-UPNVJ.git
-   cd MILE-UPNVJ
-   ```
+### 1. Unduh proyek dan pasang dependensi
 
-2. **Pasang dependensi PHP dan JavaScript**
-   ```bash
-   composer install
-   npm install
-   ```
+~~~bash
+git clone https://github.com/fairuzasf/MILE-UPNVJ.git
+cd MILE-UPNVJ
+composer install
+npm ci
+~~~
 
-3. **Salin dan atur berkas lingkungan (`.env`)**
-   - Windows (PowerShell / CMD):
-     ```powershell
-     copy .env.example .env
-     ```
-   - macOS / Linux:
-     ```bash
-     cp .env.example .env
-     ```
-   Pastikan konfigurasi database di `.env` sesuai dengan MySQL lokal Anda (`DB_DATABASE=db_mkwk`).
+### 2. Siapkan konfigurasi dan database
 
-4. **Generate application key dan buat symlink storage**
-   ```bash
-   php artisan key:generate
-   php artisan storage:link
-   ```
+Salin `.env.example` menjadi `.env`. Di Windows CMD gunakan `copy .env.example .env`; di PowerShell gunakan `Copy-Item .env.example .env`; di macOS/Linux gunakan `cp .env.example .env`. Jika `.env` sudah ada, edit berkas itu tanpa menimpanya.
 
-5. **Jalankan migrasi dan seeder database**
-   ```bash
-   php artisan migrate:fresh --seed
-   ```
-   Akun uji bawaan dari `DatabaseSeeder` (password: `password`):
-   - Admin: `admin@test.com`
-   - Dosen: `dosen@test.com`
-   - Mahasiswa: `mhs@test.com` (serta `mhs1@test.com` s.d. `mhs20@test.com`)
+Buat database kosong bernama `db_mkwk` di MySQL atau MariaDB, melalui phpMyAdmin atau dengan SQL.
 
-6. **Jalankan server pengembangan**
-   Buka dua terminal terpisah:
-   ```bash
-   npm run dev
-   ```
-   ```bash
-   php artisan serve
-   ```
-   Akses aplikasi melalui `http://127.0.0.1:8000`. (Untuk produksi, jalankan `npm run build`.)
+Atur koneksi di `.env`. Sesuaikan nama pengguna dan kata sandi dengan instalasi database setempat.
 
-   ## Pengingat Email Deadline Otomatis
-   Untuk menjalankan pengiriman email pengingat deadline secara manual di lokal (hasil email tersimpan di `storage/logs/laravel.log` jika `MAIL_MAILER=log`):
-   ```bash
-   php artisan mkwk:send-deadline-reminders
-   ```
-   (Scheduler otomatis terdaftar di `routes/console.php` untuk berjalan setiap jam).
+~~~dotenv
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_mkwk
+DB_USERNAME=root
+DB_PASSWORD=
+~~~
+
+### 3. Siapkan login Google
+
+Buat OAuth Client ID bertipe **Web application** di Google Cloud. Tambahkan `http://127.0.0.1:8000/auth/google/callback` ke **Authorized redirect URIs**. URL ini harus sama persis dengan nilai di `.env`.
+
+~~~dotenv
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
+ADMIN_EMAILS=
+~~~
+
+Isi Client ID dan Client Secret di `.env` lokal. Jika OAuth eksternal masih dalam mode **Testing**, daftarkan akun demo di **Test users** sebagai persiapan. Google mengecualikan permintaan yang hanya memakai scope login dasar (`openid`, `email`, dan `profile`) dari batas khusus Test users; uji langsung dengan akun kampus yang akan dipakai saat demo. Aplikasi mengenali domain `mahasiswa.upnvj.ac.id` untuk mahasiswa dan `upnvj.ac.id` untuk dosen; email Google terverifikasi yang ada di `ADMIN_EMAILS` diprioritaskan sebagai admin. Pisahkan beberapa alamat admin dengan koma. Jangan commit `.env` atau kredensial Google.
+
+### 4. Siapkan tabel dan penyimpanan poster
+
+~~~bash
+php artisan key:generate
+php artisan config:clear
+php artisan migrate
+php artisan storage:link
+~~~
+
+Jika butuh data contoh untuk demo, jalankan `php artisan db:seed` **di database lokal khusus demo**. Akun contoh dari seeder bukan pengganti akun Google untuk masuk melalui aplikasi. Jangan gunakan `migrate:fresh` pada database yang berisi data penting karena perintah itu menghapus tabel.
+
+### 5. Jalankan aplikasi
+
+Buka dua terminal dari folder proyek:
+
+- Terminal 1: `php artisan serve`
+- Terminal 2: `npm run dev`
+
+Buka [http://127.0.0.1:8000/login](http://127.0.0.1:8000/login) lalu pilih **Masuk dengan akun Google UPNVJ**. Gunakan alamat `127.0.0.1` secara konsisten dengan konfigurasi OAuth.
+
+Untuk menguji email yang masuk antrean, jalankan `php artisan queue:work` di terminal tambahan. Dengan `MAIL_MAILER=log`, email uji ditulis ke log Laravel, bukan dikirim ke inbox. Untuk menguji pengingat deadline secara manual, jalankan `php artisan mkwk:send-deadline-reminders`; untuk menjalankan penjadwal lokal, gunakan `php artisan schedule:work`.
 
 ## Pembagian tugas
 
-| Nama | NIM | Peran | Bagian yang dikerjakan |
-|------|-----|-------|------------------------|
-| Fairuz Assegaf | 2510514027 | Ketua, Pengembang Fitur 1 | Kerangka proyek (database, hak akses per peran, layout), pendaftaran kegiatan, status pendaftaran, email konfirmasi, penggabungan Pull Request |
-| Misya Adina | 2510514009 | Pengembang Fitur 2 | Pengumuman, deadline kegiatan dan PJBL, pengingat email otomatis |
-| Fitri Aulia | 2510514005 | Pengembang Fitur 3 | Upload proposal dan laporan, komentar revisi dosen, status dokumen |
-| Muhammad Attar Rahman | 2510514001 | Pengembang Fitur 4 | Riwayat versi dokumen, arsip laporan PJBL |
-| Abimanyu Daffa | 2510514032| Pengembang Fitur 5 | Pengajuan Izin untuk wawancara atau kebutuhan lapangan |
+| Nama | NIM | Tanggung jawab |
+| --- | --- | --- |
+| Fairuz Assegaf | 2510514027 | Ketua tim; login Google dan hak akses; layout serta integrasi pull request; **Fitur 1:** kegiatan, pendaftaran, status peserta, dan email konfirmasi. |
+| Misya Adina | 2510514009 | **Fitur 2:** pengumuman, tenggat kegiatan dan PJBL, serta pengingat email. |
+| Fitri Aulia | 2510514005 | **Fitur 3:** pengajuan proposal dan laporan PJBL, catatan revisi dosen, dan status dokumen. |
+| Muhammad Attar Rahman | 2510514001 | **Fitur 4:** riwayat versi dokumen dan arsip laporan PJBL. |
+| Abimanyu Daffa | 2510514032 | **Fitur 5:** pengajuan izin wawancara dan kegiatan lapangan. |
