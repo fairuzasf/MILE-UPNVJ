@@ -10,7 +10,7 @@ class Event extends Model
     protected $primaryKey = 'id';
     public $timestamps = true;
 
-    protected $fillable = ['title', 'description', 'type', 'starts_at', 'registration_deadline', 'quota', 'is_open'];
+    protected $fillable = ['title', 'description', 'type', 'starts_at', 'registration_deadline', 'quota', 'is_open', 'poster_path'];
 
     protected function casts(): array
     {
