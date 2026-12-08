@@ -1,119 +1,189 @@
 :root {
-    --merah-utama: #dc2626;
-    --merah-gelap: #b91c1c;
-    --merah-muda: #fef2f2;
-    --putih-bersih: #ffffff;
-    --teks-gelap: #1f2937;
-    --teks-abu: #6b7280;
-    --abu-garis: #e5e7eb;
+    --warna-utama: #8d193c;
+    --mkwk-hover: #69122c;
+    --merah-rosey: #fce8ef;
+    --putih-bersih: #fff;
+    --warna-teks: #17141a;
+    --warna-teks-redup: #554d56;
+    --warna-garis: #d9d4d8;
+    --mkwk-radius: 14px;
+    --mkwk-danger-bg: #fef2f2;
+    --mkwk-danger-text: #991b1b;
+    --mkwk-danger-line: #fecaca;
 }
 
+/* Kartu kegiatan */
 .f1-event-grid {
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
 }
 
 .f1-event-card {
-    background-color: var(--putih-bersih);
-    border: 1px solid #e5e7eb;
-    border-top: 4px solid var(--merah-utama);
-    border-radius: 0.75rem;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    background-color: var(--putih-bersih);
+    border: 1px solid var(--warna-garis);
+    border-top: 4px solid var(--warna-utama);
+    border-radius: var(--mkwk-radius);
+    box-shadow: 0 2px 6px #0000000a;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.f1-event-card:hover {
+    border-color: #ba8498;
+    border-top-color: var(--warna-utama);
+    box-shadow: 0 4px 14px #17141a12;
 }
 
 .f1-event-poster {
     width: 100%;
     height: 160px;
     object-fit: cover;
-    background-color: var(--merah-muda);
+    background-color: var(--merah-rosey);
 }
 
 .f1-event-body {
-    padding: 1rem 1.25rem;
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
     flex: 1;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1rem 1.25rem;
 }
 
 .f1-event-title {
     font-weight: 700;
-    color: var(--teks-gelap);
+    color: var(--warna-teks);
 }
 
 .f1-event-meta {
-    font-size: 0.85rem;
-    color: var(--teks-redup);
+    font-size: .85rem;
+    color: var(--warna-teks-redup);
 }
 
-/* kuota */
+/* Kuota pendaftar */
 .f1-quota {
-    height: 0.4rem;
+    height: .4rem;
+    overflow: hidden;
     background-color: #f3f4f6;
     border-radius: 9999px;
-    overflow: hidden;
 }
 
 .f1-quota-bar {
     height: 100%;
-    background-color: var(--merah-utama);
+    background-color: var(--warna-utama);
 }
 
 .f1-quota-bar.is-full {
-    background-color: var(--merah-gelap);
+    background-color: var(--mkwk-hover);
 }
 
-/* Badge status pendaftaran */
+/* Status pendaftaran */
 .f1-status {
     display: inline-block;
-    padding: 0.2rem 0.65rem;
-    border-radius: 9999px;
+    padding: .2rem .65rem;
     border: 1px solid transparent;
-    font-size: 0.75rem;
+    border-radius: 9999px;
+    font-size: .75rem;
     font-weight: 700;
 }
 
-.f1-status-terdaftar    { background-color: #f3f4f6; color: #374151; border-color: #d1d5db; }
-.f1-status-diverifikasi { background-color: #fffbeb; color: #92400e; border-color: #fde68a; }
-.f1-status-diterima     { background-color: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
-.f1-status-ditolak      { background-color: var(--merah-muda); color: var(--merah-gelap); border-color: var(--merah-border); }
+.f1-status-terdaftar {
+    background-color: #f3f4f6;
+    color: #374151;
+    border-color: #d1d5db;
+}
+
+.f1-status-diverifikasi {
+    background-color: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.f1-status-diterima {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border-color: #a7f3d0;
+}
+
+.f1-status-ditolak {
+    background-color: var(--mkwk-danger-bg);
+    color: var(--mkwk-danger-text);
+    border-color: var(--mkwk-danger-line);
+}
 
 .f1-reject-reason {
-    margin-top: 0.25rem;
-    font-size: 0.8rem;
-    color: var(--merah-gelap);
+    margin-top: .25rem;
+    font-size: .8rem;
+    color: var(--mkwk-danger-text);
 }
 
-/* Kotak pesan */
+/* Pesan berhasil dan gagal */
 .f1-alert {
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
     margin-bottom: 1rem;
-    font-size: 0.9rem;
+    padding: .75rem 1rem;
+    border-radius: .5rem;
+    font-size: .9rem;
 }
 
-.f1-alert-success { background-color: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-.f1-alert-error   { background-color: var(--merah-muda); color: var(--merah-gelap); border: 1px solid var(--merah-border); }
+.f1-alert-success {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
 
-/* Aksi di tabel */
+.f1-alert-error {
+    background-color: var(--mkwk-danger-bg);
+    color: var(--mkwk-danger-text);
+    border: 1px solid var(--mkwk-danger-line);
+}
+
+/* Kelola Kegiatan */
+.f1-poster-preview {
+    margin-top: .5rem;
+    max-height: 8rem;
+    border: 1px solid var(--warna-garis);
+    border-radius: .5rem;
+}
+
+.f1-admin-table thead {
+    background-color: var(--merah-rosey);
+    color: var(--mkwk-hover);
+}
+
+.f1-admin-table tbody tr:hover > td {
+    background-color: #fff1f5;
+}
+
+.f1-admin-link {
+    color: var(--warna-utama);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.f1-admin-link:hover {
+    color: var(--mkwk-hover);
+    background-color: var(--merah-rosey);
+}
+
 .f1-link-danger {
-    color: var(--merah-utama);
+    color: var(--mkwk-danger-text);
     background: none;
     border: none;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: .85rem;
     font-weight: 600;
     text-decoration: underline;
 }
 
-/* Pratinjau poster di form admin */
-.f1-poster-preview {
-    margin-top: 0.5rem;
-    max-height: 8rem;
-    border-radius: 0.5rem;
-    border: 1px solid #e5e7eb;
+.f1-admin-table .f1-link-danger:hover {
+    background-color: var(--mkwk-danger-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .f1-event-card {
+        transition: none;
+    }
 }
