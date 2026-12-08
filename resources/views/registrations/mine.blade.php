@@ -2,49 +2,54 @@
     <link rel="stylesheet" href="{{ asset('css/fitur1.css') }}">
 
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800">Pendaftaran Saya</h2>
+        <h2 class="text-xl font-semibold leading-tight text-gray-800">Pendaftaran Saya</h2>
     </x-slot>
 
-    <div class="py-6 max-w-5xl mx-auto px-4">
+    <div class="w-full space-y-6 px-4 py-6 sm:px-6 lg:px-10">
         @if (session('success'))
-            <div class="f1-alert f1-alert-success">{{ session('success') }}</div>
-        @endif
-        @if (session('error'))
-            <div class="f1-alert f1-alert-error">{{ session('error') }}</div>
+            <div class="f1-alert f1-alert-success" role="status">{{ session('success') }}</div>
         @endif
 
-        <div class="card-mkwk overflow-x-auto p-0">
-            <table class="table-mkwk">
+        @if (session('error'))
+            <div class="f1-alert f1-alert-error" role="alert">{{ session('error') }}</div>
+        @endif
+
+        <div class="card-mkwk overflow-x-auto">
+            <table class="table-mkwk w-full text-left text-sm">
                 <thead>
                     <tr>
-                        <th class="p-3 text-left">Kegiatan</th>
-                        <th class="p-3 text-left">Status</th>
-                        <th class="p-3 text-left">Aksi</th>
+                        <th scope="col">Kegiatan</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($registrations as $r)
                         <tr>
-                            <td class="p-3">{{ $r->event->title }}</td>
-                            <td class="p-3">
-                                <span class="f1-status f1-status-{{ $r->status }}">{{ ucfirst($r->status) }}</span>
+                            <td>{{ $r->event->title }}</td>
+                            <td>
+                                <span class="f1-status f1-status-{{ $r->status }}">
+                                    {{ ucfirst($r->status) }}
+                                </span>
                                 @if ($r->status === 'ditolak')
-                                    <div class="f1-reject-reason">{{ $r->reject_reason }}</div>
+                                    <p class="f1-reject-reason">{{ $r->reject_reason }}</p>
                                 @endif
                             </td>
-                            <td class="p-3">
+                            <td>
                                 @if ($r->status === 'terdaftar')
-                                    <form method="POST" action="{{ route('registrations.destroy', $r) }}" data-confirm="Batalkan pendaftaran ini?">
+                                    <form method="POST"
+                                          action="{{ route('registrations.destroy', $r) }}"
+                                          data-confirm="Batalkan pendaftaran ini?">
                                         @csrf
                                         @method('DELETE')
-                                        <button class="f1-link-danger">Batalkan</button>
+                                        <button type="submit" class="f1-link-danger">Batalkan</button>
                                     </form>
                                 @endif
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="3" class="p-3 text-center f1-event-meta">Belum ada pendaftaran.</td>
+                            <td colspan="3" class="f1-event-meta text-center">Belum ada pendaftaran.</td>
                         </tr>
                     @endforelse
                 </tbody>
