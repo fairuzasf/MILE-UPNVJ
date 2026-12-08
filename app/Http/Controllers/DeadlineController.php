@@ -40,7 +40,9 @@ class DeadlineController extends Controller
 
     public function remind(Deadline $deadline)
     {
-        abort_if($deadline->due_at->isPast(), 422, 'Deadline ini sudah lewat.');
+        if ($deadline->due_at->isPast()) {
+            return back()->withErrors(['remind' => 'Tidak dapat mengirim pengingat karena deadline ini sudah terlewat.']);
+        }
 
         $exitCode = Artisan::call('mkwk:send-deadline-reminders', [
             '--deadline_id' => $deadline->id,
@@ -52,7 +54,7 @@ class DeadlineController extends Controller
 
         return back()->with('success', trim(Artisan::output()) ?: 'Perintah pengingat dijalankan.');
     }
-    
+
     public function destroy(Deadline $deadline)
     {
         $deadline->delete();
