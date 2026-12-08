@@ -1,6 +1,6 @@
 # MILE-UPNVJ — Website Pusat Kegiatan MKWK UPN "Veteran" Jakarta
 
-Sistem informasi terpusat berbasis Laravel 12 dan MySQL untuk mengelola kegiatan Mata Kuliah Wajib Umum (MKWK) UPN "Veteran" Jakarta, mencakup pendaftaran kegiatan, pengumuman dan deadline, pengumpulan serta revisi dokumen PJBL, riwayat versi dokumen & arsip laporan PJBL, serta pengajuan surat izin.
+Sistem informasi terpusat berbasis Laravel 12 dan MySQL untuk mengelola kegiatan Mata Kuliah Wajib Kurikulum (MKWK) UPN "Veteran" Jakarta, mencakup pendaftaran kegiatan, pengumuman dan deadline, pengumpulan serta revisi dokumen PJBL, riwayat versi dokumen & arsip laporan PJBL, serta pengajuan surat izin.
 
 ## Prasyarat
 
@@ -58,6 +58,13 @@ Sistem informasi terpusat berbasis Laravel 12 dan MySQL untuk mengelola kegiatan
    php artisan serve
    ```
    Akses aplikasi melalui `http://127.0.0.1:8000`. (Untuk produksi, jalankan `npm run build`.)
+
+   ## Pengingat Email Deadline Otomatis
+   Untuk menjalankan pengiriman email pengingat deadline secara manual di lokal (hasil email tersimpan di `storage/logs/laravel.log` jika `MAIL_MAILER=log`):
+   ```bash
+   php artisan mkwk:send-deadline-reminders
+   ```
+   (Scheduler otomatis terdaftar di `routes/console.php` untuk berjalan setiap jam).
 
 ## Pembagian tugas
 
