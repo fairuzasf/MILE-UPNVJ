@@ -28,7 +28,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/pengajuan-izin', [PengajuanIzinController::class, 'index'])->name('izin.index');
     Route::post('/pengajuan-izin', [PengajuanIzinController::class, 'store'])->name('izin.store');
     Route::get('/pengajuan-izin/{izin}/download', [PengajuanIzinController::class, 'download'])->name('izin.download'); //untuk mengunduh file pengajuan izin
+    Route::patch('/pengajuan-izin/{izin}/verifikasi', [PengajuanIzinController::class, 'verifikasi'])->name('izin.verifikasi'); //untuk verifikasi pengajuan izin oleh admin
     Route::delete('/pengajuan-izin/{izin}', [PengajuanIzinController::class, 'destroy'])->name('izin.destroy'); // untuk menghapus pengajuan izin yang gagal
+
 
     // Rute untuk riwayat versi dokumen & arsip PJBL (Fitur 4 - Attar)
     Route::get('/arsip-dokumen', [DokumenRevisiController::class, 'arsip'])->name('riwayat.arsip');

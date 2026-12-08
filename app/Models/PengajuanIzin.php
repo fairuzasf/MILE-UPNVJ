@@ -23,7 +23,9 @@ class PengajuanIzin extends Model
         'hasil_ekstraksi_teks',
         'skor_kelayakan',
         'status',
+        'approved_by',
         'catatan_scan',
+        'catatan_admin',
     ];
 
     protected function casts(): array
@@ -34,8 +36,15 @@ class PengajuanIzin extends Model
         ];
     }
 
+    // Relasi ke Mahasiswa yang mengunggah PDF
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    // Relasi ke Admin yang menyetujui / menolak surat
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by', 'id');
     }
 }

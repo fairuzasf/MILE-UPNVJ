@@ -11,17 +11,26 @@ use Smalot\PdfParser\Parser;
 
 class PengajuanIzinController extends Controller
 {
-    // Menampilkan daftar pengajuan izin & form upload
+    // Menampilkan daftar pengajuan izin (Admin melihat semua data & pengunggah, Mahasiswa melihat miliknya)
     public function index()
     {
-        $pengajuans = PengajuanIzin::where('user_id', Auth::id())
-            ->latest()
-            ->paginate(10);
+        $user = Auth::user();
+
+        if ($user->isAdmin()) {
+            $pengajuans = PengajuanIzin::with(['user', 'approver'])
+                ->latest()
+                ->paginate(10);
+        } else {
+            $pengajuans = PengajuanIzin::with('approver')
+                ->where('user_id', $user->id)
+                ->latest()
+                ->paginate(10);
+        }
 
         return view('izin.index', compact('pengajuans'));
     }
 
-    // Proses upload & scan otomatis file PDF
+    // Proses upload & scan otomatis file PDF (Status awal selalu 'menunggu' verifikasi Admin)
     public function store(Request $request)
     {
         $request->validate([
@@ -42,26 +51,24 @@ class PengajuanIzinController extends Controller
             $pdf = $parser->parseFile($fullPath);
             $extractedText = $pdf->getText();
         } catch (\Throwable $e) {
-            // Hapus file yang sudah terlanjur tersimpan
             if (Storage::disk('local')->exists($path)) {
                 Storage::disk('local')->delete($path);
             }
 
-            // Catat detail teknis di log server saja, jangan tampilkan ke pengguna
-                Log::error('Gagal memindai file PDF pengajuan izin', [
-                    'user_id' => Auth::id(),
-                    'error'   => $e->getMessage(),
-                ]);
+            Log::error('Gagal memindai file PDF pengajuan izin', [
+                'user_id' => Auth::id(),
+                'error'   => $e->getMessage(),
+            ]);
 
-                return back()
+            return back()
                 ->withInput()
                 ->withErrors(['file_pdf' => 'File PDF tidak dapat diproses. Pastikan file tidak rusak, tidak dikunci kata sandi, dan berformat PDF valid.']);
         }
 
-       // 3. Analisis kelayakan isi dokumen
+        // 3. Analisis kelayakan isi dokumen sebagai rekomendasi untuk Admin
         $hasilScan = $this->analisisDokumenPdf($extractedText, $request->jenis_izin);
 
-       // 4. Simpan ke database
+        // 4. Simpan ke database dengan status awal 'menunggu'
         PengajuanIzin::create([
             'user_id'              => Auth::id(),
             'judul_kegiatan'       => $request->judul_kegiatan,
@@ -70,17 +77,18 @@ class PengajuanIzinController extends Controller
             'file_pdf'             => $path,
             'hasil_ekstraksi_teks' => $extractedText,
             'skor_kelayakan'       => $hasilScan['skor'],
-            'status'               => $hasilScan['status'],
-            'catatan_scan'         => $hasilScan['catatan'],
+            'status'               => 'menunggu',
+            'catatan_scan'         => null,
         ]);
 
-        return redirect()->route('izin.index')->with('success', 'Dokumen berhasil diunggah dan dipindai otomatis oleh sistem.');
+        return redirect()->route('izin.index')
+            ->with('success', 'Dokumen berhasil diunggah, dipindai sistem, dan sedang menunggu persetujuan Admin.');
     }
 
-    // Poin 3: Rute unduh / pratinjau PDF dari disk local yang dijaga otorisasi
+    // Rute unduh / pratinjau PDF dari disk local yang dijaga otorisasi (Pemilik atau Admin)
     public function download(PengajuanIzin $izin)
     {
-        if ($izin->user_id !== Auth::id()) {
+        if ($izin->user_id !== Auth::id() && !Auth::user()->isAdmin()) {
             abort(403, 'Anda tidak memiliki akses untuk melihat dokumen ini.');
         }
 
@@ -91,32 +99,56 @@ class PengajuanIzinController extends Controller
         return Storage::disk('local')->response($izin->file_pdf);
     }
 
-    // Hapus riwayat pengajuan yang ditolak / gagal
+    // Verifikasi persetujuan / penolakan pengajuan izin oleh Admin
+    public function verifikasi(Request $request, PengajuanIzin $izin)
+    {
+        if (!Auth::user()->isAdmin()) {
+            abort(403, 'Hanya Admin yang memiliki akses untuk memverifikasi pengajuan ini.');
+        }
+
+        $request->validate([
+            'status'        => 'required|in:disetujui,ditolak',
+            'catatan_admin' => 'nullable|string|max:500',
+        ]);
+
+        $izin->update([
+            'status'        => $request->status,
+            'approved_by'   => Auth::id(),
+            'catatan_admin' => $request->catatan_admin,
+        ]);
+
+        $pesan = $request->status === 'disetujui'
+            ? 'Pengajuan izin berhasil disetujui.'
+            : 'Pengajuan izin telah ditolak.';
+
+        return redirect()->route('izin.index')->with('success', $pesan);
+    }
+
+    // Hapus riwayat pengajuan
     public function destroy(PengajuanIzin $izin)
     {
-        // Pastikan hanya pemilik pengajuan yang bisa menghapus
-        if ($izin->user_id !== Auth::id()) {
+        // Pastikan hanya pemilik pengajuan atau Admin yang bisa menghapus
+        if ($izin->user_id !== Auth::id() && !Auth::user()->isAdmin()) {
             abort(403, 'Anda tidak memiliki akses untuk menghapus data ini.');
         }
 
-        // Cegah penghapusan jika status sudah disetujui
-        if ($izin->status === 'disetujui') {
+        // Cegah mahasiswa menghapus jika status sudah disetujui
+        if ($izin->status === 'disetujui' && !Auth::user()->isAdmin()) {
             return back()->withErrors(['hapus' => 'Pengajuan yang sudah disetujui tidak dapat dihapus.']);
         }
 
-        // Hapus file fisik PDF dari folder storage/app/public/surat_izin
-        if ($izin->file_pdf && Storage::disk('public')->exists($izin->file_pdf)) {
-            Storage::disk('public')->delete($izin->file_pdf);
+        // Hapus file fisik PDF dari disk 'local'
+        if ($izin->file_pdf && Storage::disk('local')->exists($izin->file_pdf)) {
+            Storage::disk('local')->delete($izin->file_pdf);
         }
 
-        // Hapus data dari database
         $izin->delete();
 
-        return redirect()->route('izin.index')->with('success', 'Riwayat pengajuan izin yang ditolak berhasil dihapus.');
+        return redirect()->route('izin.index')->with('success', 'Riwayat pengajuan izin berhasil dihapus.');
     }
 
     /**
-     * Fungsi pemindai kriteria persetujuan dokumen PDF
+     * Fungsi pemindai kriteria kelayakan dokumen PDF (bahan pertimbangan Admin)
      */
     private function analisisDokumenPdf(string $text, string $jenisIzin): array
     {
@@ -125,8 +157,7 @@ class PengajuanIzinController extends Controller
         if (strlen(trim($cleanText)) < 20) {
             return [
                 'skor'    => 0,
-                'status'  => 'ditolak',
-                'catatan' => 'Ditolak otomatis: File PDF berupa gambar/scan mati yang tidak memiliki teks terbaca. Unggah PDF asli hasil ekspor Word/Docs.',
+                'catatan' => 'Peringatan Auto-Scan: File PDF berupa gambar/scan mati tanpa teks terbaca.',
             ];
         }
 
@@ -175,21 +206,18 @@ class PengajuanIzinController extends Controller
             $catatan[] = 'Keterangan pengesahan (Mengetahui/Dosen/Koordinator/NIP) tidak terdeteksi.';
         }
 
-        // Penentuan Keputusan Akhir (Minimal skor 70 untuk disetujui otomatis)
         if ($skor >= 70) {
             return [
                 'skor'    => $skor,
-                'status'  => 'disetujui',
                 'catatan' => empty($catatan)
-                    ? 'Dokumen valid: Seluruh syarat administrasi terpenuhi.'
-                    : 'Disetujui dengan catatan: ' . implode(' ', $catatan),
+                    ? 'Rekomendasi Auto-Scan: Seluruh syarat administrasi terpenuhi.'
+                    : 'Rekomendasi Auto-Scan: Layak dengan catatan (' . implode(' ', $catatan) . ')',
             ];
         }
 
         return [
             'skor'    => $skor,
-            'status'  => 'ditolak',
-            'catatan' => 'Pengajuan ditolak sistem: ' . implode(' ', $catatan),
+            'catatan' => 'Rekomendasi Auto-Scan (Kurang Lengkap): ' . implode(' ', $catatan),
         ];
     }
 }
