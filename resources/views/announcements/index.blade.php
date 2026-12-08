@@ -1,17 +1,23 @@
 <x-app-layout>
+
     <div class="navbar-merah-putih py-4 px-6 mb-6 shadow">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <div>
                 <h1 class="text-xl font-bold">Pengumuman MKWK</h1>
                 <p class="text-xs text-red-100">Informasi terbaru kegiatan dan pelaksanaan PJBL</p>
+                <div>
+                <a href="{{ route('deadlines.index') }}" class="btn-putih !py-1.5 !px-3 !text-xs">
+                    Lihat Jadwal Deadline &rarr;
+                </a>
+            </div>
             </div>
         </div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pb-12">
         @if (session('success'))
-            <div class="bg-green-50 border border-green-300 text-green-800 px-4 py-3 rounded-lg text-sm">
-                {{ session('success') }}
+        <div class="alert-auto-hide bg-green-50 border border-green-300 text-green-800 px-4 py-3 rounded-lg text-sm">
+            {{ session('success') }}
             </div>
         @endif
 
@@ -34,21 +40,23 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="md:col-span-2">
                         <label class="block text-sm font-medium mb-1">Judul Pengumuman</label>
-                        <input type="text" name="title" required class="w-full rounded-lg border-gray-300 text-sm" placeholder="Contoh: Batas Akhir Pengumpulan Proposal PJBL">
+                        <input type="text" name="title" value="{{ old('title') }}" required class="w-full rounded-lg border-gray-300 text-sm" placeholder="Contoh: Batas Akhir Pengumpulan Proposal PJBL">
                     </div>
                     <div>
                         <label class="block text-sm font-medium mb-1">Terkait Kegiatan (Opsional)</label>
                         <select name="event_id" class="w-full rounded-lg border-gray-300 text-sm">
                             <option value="">-- Umum / Semua Kegiatan --</option>
                             @foreach($events as $event)
-                                <option value="{{ $event->id }}">{{ $event->title ?? $event->name ?? 'Event #' . $event->id }}</option>
+                                <option value="{{ $event->id }}" {{ old('event_id') == $event->id ? 'selected' : '' }}>
+                                    {{ $event->title ?? $event->name ?? 'Event #' . $event->id }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
                 </div>
                 <div>
                     <label class="block text-sm font-medium mb-1">Isi Pengumuman</label>
-                    <textarea name="body" rows="3" required class="w-full rounded-lg border-gray-300 text-sm" placeholder="Tuliskan detail pengumuman..."></textarea>
+                    <textarea name="body" rows="3" required class="w-full rounded-lg border-gray-300 text-sm" placeholder="Tuliskan detail pengumuman...">{{ old('body') }}</textarea>
                 </div>
                 <div class="flex justify-end">
                     <button type="submit" class="btn-merah">+ Publikasikan Pengumuman</button>
@@ -89,6 +97,11 @@
                     Belum ada pengumuman yang dipublikasikan.
                 </div>
             @endforelse
+            @if(method_exists($announcements, 'links'))
+                <div class="pt-2">
+                    {{ $announcements->links() }}
+                </div>
+            @endif
         </div>
     </div>
 </x-app-layout>

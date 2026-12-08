@@ -6,28 +6,49 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
-            <br>
-            
-            {{-- Kotak Tambahan Baru untuk Pintasan Pengajuan Izin --}}
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
-                    <h3 class="text-lg font-semibold text-gray-900">Pengajuan Izin Wawancara &amp; Lapangan</h3>
-                    <p class="text-sm text-gray-600 mt-1">Unggah surat pengantar izin format PDF untuk dipindai otomatis oleh sistem.</p>
-                </div>
+        <section class="header-mkwk">
+            <h2 class="text-2xl font-bold">Selamat datang!</h2>
+            <p class="mt-2">Pantau kegiatan, deadline, dan pengajuanmu di sini.</p>
+        </section>
 
-                <a href="{{ route('izin.index') }}"
-                    style="background-color: #2563eb; color: #ffffff;"
-                    class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold shadow-sm hover:opacity-90 transition shrink-0">
-                    Buka Pengajuan Izin &rarr;
-                </a>
-            </div>
+        @if (auth()->user()->role === 'admin')
+        <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            @foreach ([
+            ['admin.events.index', 'Kelola Kegiatan', 'Atur kegiatan dan lihat pendaftar.'],
+            ['submissions.index', 'Pengajuan Dokumen', 'Lihat proposal dan laporan PJBL.'],
+            ['deadlines.index', 'Deadline', 'Atur jadwal dan pengingat kegiatan.'],
+            ] as [$routeName, $title, $description])
+            <a href="{{ route($routeName) }}" class="card-mkwk block">
+               <h3 class="font-semibold text-gray-900">{{ $title }}</h3>
+                <p class="mt-1 text-sm text-gray-600">{{ $description }}</p>
+            </a>
+            @endforeach
+        </div>
+        @elseif (auth()->user()->role === 'mahasiswa')
+        <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            @foreach ([
+            ['events.index', 'Lihat Kegiatan', 'Cari dan daftar kegiatan MKWK.'],
+            ['registrations.mine', 'Kegiatan Saya', 'Cek status pendaftaranmu.'],
+            ['submissions.index', 'Dokumen PJBL', 'Unggah dan pantau proposal atau laporanmu.'],
+            ] as [$routeName, $title, $description])
+            <a href="{{ route($routeName) }}" class="card-mkwk block">
+                <h3 class="font-semibold text-gray-900">{{ $title }}</h3>
+                <p class="mt-1 text-sm text-gray-600">{{ $description }}</p>
+            </a>
+            @endforeach
+        </div>
+        @endif
             
+        <div class="card-pengumuman flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <h3 class="text-lg font-semibold text-gray-900">
+                Pengajuan Izin Wawancara &amp; Lapangan</h3>
+                <p class="text-sm text-gray-600 mt-1">Unggah surat pengantar izin format PDF untuk dipindai otomatis oleh sistem.
+                    </p>
+            </div>
+
+            <a href="{{ route('izin.index') }}" class="btn-merah shrink-0">
+            Buka Pengajuan Izin &rarr; </a>
         </div>
     </div>
 </x-app-layout>

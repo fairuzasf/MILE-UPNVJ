@@ -13,17 +13,18 @@ class SubmissionVersion extends Model
     protected $fillable = [
         'submission_id',
         'version_number',
-        'file_name',
         'file_path',
-        'file_size_kb',
-        'revision_note',
+        'original_name',
+        'file_size',
+        'uploaded_by',
+        'note',
     ];
 
     protected function casts(): array
     {
         return [
             'version_number' => 'integer',
-            'file_size_kb'   => 'integer',
+            'file_size'      => 'integer',
             'created_at'     => 'datetime',
         ];
     }
@@ -31,5 +32,10 @@ class SubmissionVersion extends Model
     public function submission()
     {
         return $this->belongsTo(Submission::class, 'submission_id', 'id');
+    }
+
+    public function uploader()
+    {
+        return $this->belongsTo(User::class, 'uploaded_by', 'id');
     }
 }
