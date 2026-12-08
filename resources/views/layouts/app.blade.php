@@ -21,11 +21,23 @@
 
             <!-- Page Heading -->
             @isset($header)
+                @php
+                    $headerLebar = request()->routeIs(
+                        'dashboard',
+                        'submissions.index',
+                        'admin.events.index',
+                        'versions.index',
+                        'archives.index',
+                        'izin.index',
+                        'profile.edit'
+                    );
+                @endphp
                 <header class="bg-white shadow">
-                    <div @class([ 'py-6 px-4 sm:px-6',
-                    'w-full lg:px-10' => request()->routeIs('dashboard'),
-                    'max-w-7xl mx-auto lg:px-8' => ! request()->routeIs('dashboard'),
-                     ])>
+                    <div @class([
+                        'py-6 px-4 sm:px-6',
+                        'w-full lg:px-10' => $headerLebar,
+                        'max-w-7xl mx-auto lg:px-8' => ! $headerLebar,
+                    ])>
                         {{ $header }}
                     </div>
                 </header>
