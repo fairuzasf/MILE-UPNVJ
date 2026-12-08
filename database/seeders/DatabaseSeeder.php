@@ -27,6 +27,45 @@ class DatabaseSeeder extends Seeder
             'name' => 'Mahasiswa Uji', 'role' => 'mahasiswa', 'password' => Hash::make('password'),
         ]);
 
+        $dosenPassword = Hash::make('password123');
+        $dosensMkwk = [
+            [
+                'name' => 'Abdullah Arif., S.Phil.,M.Phil',
+                'email' => 'abdullah.arif.mkwk@test.com',
+            ],
+            [
+                'name' => 'Dra. Aniek Irawatie., M.Si',
+                'email' => 'aniek.irawatie.mkwk@test.com',
+            ],
+            [
+                'name' => 'Handina Sulastrina Bakhtiar, SH. MH',
+                'email' => 'handina.bakhtiar.mkwk@test.com',
+            ],
+            [
+                'name' => 'Suprima, S.Pd.I., M.Pd.I',
+                'email' => 'suprima.mkwk@test.com',
+            ],
+            [
+                'name' => 'Ns. Eny Dewi Pamungkas, S.Kep., M.Kep.,',
+                'email' => 'eny.pamungkas.mkwk@test.com',
+            ],
+            [
+                'name' => 'Cristoporus Esandra Murta Kurniawan, SM, MM',
+                'email' => 'cristoporus.kurniawan.mkwk@test.com',
+            ],
+        ];
+
+        foreach ($dosensMkwk as $dosen) {
+            User::updateOrCreate(
+                ['email' => $dosen['email']],
+                [
+                    'name' => $dosen['name'],
+                    'role' => 'dosen',
+                    'password' => $dosenPassword,
+                ]
+            );
+        }
+        
         Deadline::updateOrCreate(
             ['title' => 'Pengumpulan Proposal PJBL'],
             ['type' => 'proposal', 'due_at' => now()->addDays(10)]
