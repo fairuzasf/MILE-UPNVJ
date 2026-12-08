@@ -1,5 +1,5 @@
 <x-app-layout>
-    <link rel="stylesheet" href="{{ asset('css/fitur3.css') }}"
+    <link rel="stylesheet" href="{{ asset('css/fitur3.css') }}">
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">Pengajuan Dokumen (Proposal & Laporan Akhir)</h2>
