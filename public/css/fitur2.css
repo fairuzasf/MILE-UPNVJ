@@ -1,0 +1,129 @@
+:root {
+    --mkwk-berry: #8d193c;
+    --mkwk-berry-hover: #69122c;
+    --mkwk-rose: #fce8ef;
+    --mkwk-surface: #fff;
+    --mkwk-line: #d9d4d8;
+    --mkwk-radius: 14px;
+    --mkwk-tone-line: #eac4d2;
+}
+
+.mkwk-shell main .navbar-merah-putih {
+    background: var(--mkwk-berry);
+    color: var(--mkwk-surface);
+    border: 0;
+    box-shadow: none;
+}
+
+.mkwk-shell main .btn-merah {
+    background-color: var(--mkwk-berry);
+    color: var(--mkwk-surface);
+    padding: 0.5rem 1.15rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--mkwk-berry);
+    cursor: pointer;
+}
+
+.mkwk-shell main .btn-merah:hover { background-color: var(--mkwk-berry-hover); border-color: var(--mkwk-berry-hover); box-shadow: 0 4px 10px #69122c29; }
+
+.mkwk-shell main .btn-putih {
+    background-color: var(--mkwk-surface);
+    color: var(--mkwk-berry);
+    padding: 0.5rem 1.15rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: 1.5px solid var(--mkwk-berry);
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+}
+
+.mkwk-shell main .btn-putih:hover { background-color: var(--mkwk-rose); }
+
+.mkwk-shell main .card-mkwk {
+    background-color: var(--mkwk-surface);
+    border: 1px solid var(--mkwk-line);
+    border-top: 4px solid var(--mkwk-berry);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mkwk-shell main .card-mkwk:hover { transform: translateY(-2px); box-shadow: 0 6px 14px #17141a12; }
+
+.mkwk-shell main .card-pengumuman {
+    background-color: var(--mkwk-surface);
+    border: 1px solid var(--mkwk-line);
+    border-left: 5px solid var(--mkwk-berry);
+    border-radius: var(--mkwk-radius);
+    padding: 1rem 1.25rem;
+}
+
+.mkwk-shell main .badge-pjbl {
+    background-color: var(--mkwk-berry);
+    color: var(--mkwk-surface);
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.mkwk-shell main .badge-kegiatan {
+    background-color: var(--mkwk-rose);
+    color: var(--mkwk-berry-hover);
+    border: 1px solid var(--mkwk-tone-line);
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.mkwk-shell main .badge-urgent {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #f87171;
+    padding: 0.2rem 0.65rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.mkwk-shell main .table-mkwk {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--mkwk-surface);
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.mkwk-shell main .table-mkwk thead {
+    background-color: var(--mkwk-berry);
+    color: var(--mkwk-surface);
+    text-align: left;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.table-mkwk th,
+.mkwk-shell main .table-mkwk td { 
+    padding: 0.85rem 1rem; border-bottom: 1px solid #f3f4f6; }
+
+.mkwk-shell main .table-mkwk tbody tr:hover { background-color: var(--mkwk-rose); }
+
+.mkwk-shell main :is(input, select, textarea):focus { 
+    border-color: var(--mkwk-berry) !important; outline: 
+    none !important; box-shadow: 0 0 0 3px #8d193c26 !important; }
+
+.mkwk-shell main .card-pengumuman:hover { border-left-color: var(--mkwk-berry-hover); }
